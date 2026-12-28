@@ -210,6 +210,11 @@ A single task entry in `tasks.json` may look like this:
 Dates are in `"YYYY-MM-DD"` strings, `""` when not set. Every key is always written, even when empty (`tags` is then `[]`). Priority is 1 (highest) to 3 (lowest), 0 = unset; `repeat` is `""`(empty) or uses the specified (e.g., `"2d"`). 
 
 
+### Perfect Compatibility between FTSK, FTSK-TUI and FTSK-TUI
+
+All versions of `FTSK` (`ftsk`, `ftsk.tui` and `ftsk-gui`) share the same style of configuration files and task storage. If the user directories are set to the same (or left as default), you can manage the same tasks with different interfaces (CLI, TUI, GUI). For example, a task created through command line will show up in the TUI and GUI versions, and vice versa.
+
+
 ### Gotcha's
 
 There are a few things to watch out for:
