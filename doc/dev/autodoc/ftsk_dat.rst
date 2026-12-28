@@ -1,0 +1,7 @@
+FTSK_DAT
+========
+
+.. tip::
+   The public interface of ftsk is described in the :doc:`API reference <../index>`.
+
+.. f:module:: ftsk_dat

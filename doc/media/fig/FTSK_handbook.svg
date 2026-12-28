@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="31.267389mm"
+   height="31.267401mm"
+   viewBox="0 0 31.267389 31.267401"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   sodipodi:docname="FSML.svg"
+   inkscape:export-filename="modules.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="1.470477"
+     inkscape:cx="658.62982"
+     inkscape:cy="766.41798"
+     inkscape:window-width="1720"
+     inkscape:window-height="1080"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="g2444-5-6"
+     inkscape:showpageshadow="2"
+     inkscape:deskcolor="#d1d1d1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="31.267389"
+       height="31.267401"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-152.92368,-132.0477)">
+    <rect
+       style="fill:#734f96;fill-opacity:1;stroke:none;stroke-width:0.732607;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2414-6"
+       width="31.267393"
+       height="31.267393"
+       x="152.92369"
+       y="132.0477"
+       ry="0"
+       inkscape:export-filename="FSML_handbook.png"
+       inkscape:export-xdpi="207.96107"
+       inkscape:export-ydpi="207.96107"
+       rx="0" />
+    <g
+       id="g2444-5"
+       transform="matrix(0.71009023,0,0,0.71009023,143.45457,142.79919)">
+      <title
+         id="title2434-3">1</title>
+      <path
+         style="font-variation-settings:normal;vector-effect:none;fill:#e5e5e5;fill-opacity:1;stroke:#808080;stroke-width:1.01685;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+         d="M 23.059856,21.750406 V -9.2525283 l 24.084971,0.1777895 V 21.957015 Z"
+         id="path2438-6"
+         sodipodi:nodetypes="ccccc" />
+      <title
+         id="title2442-2">1</title>
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.90211,4.6671206 13.86945,0.00664"
+         id="path1"
+         sodipodi:nodetypes="cc" />
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.907734,8.7055003 13.86945,0.00664"
+         id="path1-1"
+         sodipodi:nodetypes="cc" />
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.944358,12.552385 13.86945,0.0066"
+         id="path1-1-7"
+         sodipodi:nodetypes="cc" />
+      <path
+         style="fill:#333333;fill-opacity:1;stroke:#808080;stroke-width:0.422482;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+         d="m 27.998584,16.537697 13.86945,0.0066"
+         id="path1-1-7-9"
+         sodipodi:nodetypes="cc" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.88056px;line-height:1.25;font-family:Cousine;-inkscape-font-specification:Cousine;fill:#734f96;fill-opacity:1;stroke:none;stroke-width:0.265;stroke-dasharray:none"
+       x="161.42735"
+       y="141.62767"
+       id="text1450-1-1-4-6"
+       inkscape:export-filename="/home/sebastian/Academia/Community/groups/CSD/img/logo/CSD_darkGrey.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:3.88056px;font-family:'IBM Plex Sans';-inkscape-font-specification:'IBM Plex Sans Bold';fill:#734f96;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
+         x="161.42735"
+         y="141.62767"
+         id="tspan2-4-0-7">Manual</tspan></text>
+  </g>
+</svg>
