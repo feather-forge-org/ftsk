@@ -43,7 +43,7 @@ subroutine s_apply_line(line, task, status, msg)
 !! column headings, set the rest:
 !!   pr:1 .. pr:3     priority, 1 = highest (pr:0 = none)          short form  :1
 !!   sc:0 .. 3        expected effort, 1 = small ... 3 = large (0 = none = small)
-!!   due:DATE         today, tomorrow, a weekday (fri), +3d, +2w, +1m, 2026-12-31 or none
+!!   due:DATE         today, tomorrow, yesterday, a weekday (fri), +3d, -3d, +2w, +1m, 2026-12-31 or none
 !!                                                                 short form  @fri
 !!   tim:HHMM         time of day on the due date, four digits    short form  _1400
 !!                    (0000 to 2359; needs a due date)
@@ -274,7 +274,7 @@ subroutine s_split_key(word, key, val)
 !!   long   key:val at the first colon (pr:1 due:fri prog:40 tag:work note:text)
 !!   short  +work (tag)  @fri (due)  _1400 (tim)  :1 (pr)  %40 (prog)
 !! A short form only counts if the rest is valid: a tag starts with a letter, a date is
-!! a date (or overdue / week in queries), a time is exactly four digits (_1400), a priority is one digit from 0 to 3 and a
+!! a date (or overdue in queries), a time is exactly four digits (_1400), a priority is one digit from 0 to 3 and a
 !! progress is 0 to 99. Otherwise ("+2", "@home", ":)", "%d") the word is not a keyword.
 !! The key is blank unless there is a keyword; the key is returned in its long spelling.
 
@@ -305,7 +305,7 @@ subroutine s_split_key(word, key, val)
     return
   case ('@')
     call s_str2date(trim(rest), date, st)
-    if (st .eq. 0 .or. f_lower(trim(rest)) .eq. 'overdue' .or. f_lower(trim(rest)) .eq. 'week') then
+    if (st .eq. 0 .or. f_lower(trim(rest)) .eq. 'overdue') then
       key = 'due'
       val = rest
     endif

@@ -36,11 +36,12 @@ subroutine s_parse_query(line, query, status, msg)
 
 ! ==== Description
 !! Reads query words (`ftsk list`, `ftsk archive` and the tui's filter), for example:
-!!   tag:work sort:pr pr:1 due:week overdue report
+!!   tag:work sort:pr pr:1 due:today..+1w overdue report
 !!   tag:work                      only that tag
 !!   pr:1                          only that priority (pr:0 = none set)
-!!   due:today|week|overdue|none   only tasks due then (or just the word overdue)
-!!   due:DATE                      only tasks due on that day (2026-12-24, tomorrow, fri, +3d ...)
+!!   due:today|overdue|none       only tasks due then (or just the word overdue)
+!!   due:FROM..TO                  only tasks due from one day to another, both included (+1d..+1w, fri..+2w, -3d..today)
+!!   due:DATE                      only tasks due on that day (2026-12-24, tomorrow, yesterday, fri, +3d, -3d ...)
 !!   re:any|none|1w                only repeating tasks, only tasks that do not repeat, or that repeat
 !!   sort:due|pr|tag|score         order (default due: overdue first, undated last)
 !!   any other word                must occur in the name or note
@@ -54,6 +55,8 @@ subroutine s_parse_query(line, query, status, msg)
   character(len=max(len(line), 16))              :: key        !! its keyword (long spelling, can be longer than a short word)
   character(len=:)                 , allocatable :: text       !! search text collected so far
   integer(i4)                                    :: number     !! parsed number
+  integer(i4)                                    :: date_end(3) !! last day of a range
+  integer                                        :: k          !! position of the range dots
   integer(i4)                                    :: date(3)    !! parsed day
   integer                                        :: pos, start !! position in the line, start of word
 
@@ -84,18 +87,38 @@ subroutine s_parse_query(line, query, status, msg)
       query%priority = number
     case ('due')
       select case (f_lower(trim(val)))
-      case ('today', 'overdue', 'week', 'none')
+      case ('today', 'overdue', 'none')
         query%due = f_lower(trim(val))
       case default
-        ! any other value must be a day (2026-12-24, tomorrow, fri ...)
-        call s_str2date(trim(val), date, status)
-        if (status .ne. 0 .or. f_date2key(date) .eq. 0) then
-          status = 1
-          msg = 'due must be today, overdue, week, none or a date (2026-12-24)'
-          return
+        if (index(val, '..') .gt. 0) then
+          ! a range FROM..TO: both ends are dates (2026-12-24, tomorrow, fri, +1d, -3d ...), the last day counts too
+          k = index(val, '..')
+          call s_str2date(trim(val(1:k-1)), date, status)
+          if (status .eq. 0) call s_str2date(trim(val(k+2:)), date_end, status)
+          if (status .ne. 0 .or. f_date2key(date) .eq. 0 .or. f_date2key(date_end) .eq. 0) then
+            status = 1
+            msg = 'a range needs a start and an end date (due:+1d..+1w)'
+            return
+          endif
+          if (f_date2num(date_end) .lt. f_date2num(date)) then
+            status = 1
+            msg = 'the end of the range is before its start'
+            return
+          endif
+          query%due = 'range'
+          query%date_d = date
+          query%date_e = date_end
+        else
+          ! any other value must be a day (2026-12-24, tomorrow, yesterday, fri, +3d, -3d ...)
+          call s_str2date(trim(val), date, status)
+          if (status .ne. 0 .or. f_date2key(date) .eq. 0) then
+            status = 1
+            msg = 'due must be today, overdue, none, a date (2026-12-24) or a range (+1d..+1w)'
+            return
+          endif
+          query%due = 'date'
+          query%date_d = date
         endif
-        query%due = 'date'
-        query%date_d = date
       end select
     case ('re', 'repeat')
       query%repeat = f_lower(trim(val))
@@ -239,9 +262,11 @@ function f_matches(task, query, today_number) result(match)
   case ('overdue')
     if (.not. has_due) return
     if (days .ge. 0) return
-  case ('week')
+  case ('range')
+    ! from the first to the last day of the range, both included
     if (.not. has_due) return
-    if (days .lt. 0 .or. days .gt. 7) return
+    if (f_date2key(task%date_d) .lt. f_date2key(query%date_d)) return
+    if (f_date2key(task%date_d) .gt. f_date2key(query%date_e)) return
   case ('none')
     if (has_due) return
   case ('date')

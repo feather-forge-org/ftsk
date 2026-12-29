@@ -46,8 +46,9 @@ module ftsk_typ
     character(len=16)  :: sort      = 'due' !! due, pr, tag or score
     character(len=64)  :: tag       = ''    !! only tasks carrying this tag
     integer(i4)        :: priority  = -1    !! only this priority (-1 = any)
-    character(len=16)  :: due       = ''    !! '', today, overdue, week, none or date
-    integer(i4)        :: date_d(3) = 0     !! the day, if due is date (year, month, day)
+    character(len=16)  :: due       = ''    !! '', today, overdue, none, date or range
+    integer(i4)        :: date_d(3) = 0     !! the day, if due is date, or the first day of a range (year, month, day)
+    integer(i4)        :: date_e(3) = 0     !! the last day of a range, if due is range
     character(len=16)  :: repeat    = ''    !! '', any, none or a repeat (1w ...)
     character(len=128) :: text      = ''    !! substring of name or note
   end type ftsk_typ_query

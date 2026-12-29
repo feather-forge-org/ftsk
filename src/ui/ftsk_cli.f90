@@ -564,18 +564,17 @@ end subroutine s_find_task
 subroutine s_modify(nargs)
 
 ! ==== Description
-!! ftsk modify REF FIELD:VAL [FIELD:VAL ...] (FIELD=VAL and the short forms +tag @date :pr
-!! %prog work too), or the older form
-!! ftsk modify REF FIELD [VAL]. Nothing is saved unless every value is valid.
+!! ftsk modify REF FIELD:VAL [FIELD:VAL ...] (the short forms +tag @date :pr %prog work
+!! too). Every argument must be a FIELD:VAL pair or a short form. Nothing is saved unless
+!! every value is valid.
 
 ! ==== Declarations
-  integer            , intent(in)  :: nargs                 !! number of arguments
-  type(ftsk_typ_task)              :: task, next            !! the task, its next occurrence
-  integer(i4)                      :: id, next_id           !! ids
-  character(len=:)   , allocatable :: arg, field, val, tags !! an argument, field name, new value, tags
-  character(len=1024)              :: input_text            !! value typed at the prompt
-  character(len=1024)              :: key, text             !! keyword and text of one argument
-  integer                          :: i, sep, status, ios   !! loop index, separator position, status
+  integer            , intent(in)  :: nargs           !! number of arguments
+  type(ftsk_typ_task)              :: task, next      !! the task, its next occurrence
+  integer(i4)                      :: id, next_id     !! ids
+  character(len=:)   , allocatable :: arg, tags       !! an argument, tags
+  character(len=1024)              :: key, text       !! keyword and text of one argument
+  integer                          :: i, status       !! loop index, status
 
 ! ==== Instructions
 
@@ -592,61 +591,34 @@ subroutine s_modify(nargs)
   if (id .eq. 0) return
   call ftsk_read_task(id, task)
 
-! ---- FIELD:VAL pairs, FIELD=VAL pairs and short forms (a first argument that is one of those)
-!      or the older FIELD [VAL]
+! ---- FIELD:VAL pairs and short forms
 
-  arg = f_get_arg(3)
-  call ftsk_split_key(arg, key, text)
-  ! new form: every argument is a FIELD:VAL pair
-  if (len_trim(key) .gt. 0 .or. scan(arg, ':=') .gt. 1) then
-    ! tags are collected over all pairs
-    tags = ''
-    do i = 3, nargs
-      arg = f_get_arg(i)
-      call ftsk_split_key(arg, key, text)
-      if (len_trim(key) .eq. 0) then
-        ! FIELD=VAL; field names contain neither character, so the first one splits
-        sep = scan(arg, ':=')
-        if (sep .lt. 2) then
-          write(std_e,'(3A)') 'ftsk: expected FIELD:VAL, got "', arg, '".'
-          return
-        endif
-        key = arg(1:sep-1)
-        text = arg(sep+1:)
-      endif
-      ! tags are collected, so that +a +b (or tag:a tag:b) sets both
-      if (trim(key) .eq. 'tag') then
-        tags = tags//','//trim(text)
-        cycle
-      endif
-      call ftsk_set_field(task, trim(key), trim(text), status)
-      if (status .ne. 0) then
-        write(std_e,'(3A)') 'ftsk: invalid value for "', trim(key), '".'
-        return
-      endif
-    enddo
-    if (len(tags) .gt. 0) then
-      ! all collected tags are set at once
-      call ftsk_set_field(task, 'tag', tags(2:), status)
-      if (status .ne. 0) then
-        write(std_e,'(A)') 'ftsk: invalid value for "tag".'
-        return
-      endif
+  ! tags are collected over all arguments
+  tags = ''
+  do i = 3, nargs
+    arg = f_get_arg(i)
+    call ftsk_split_key(arg, key, text)
+    ! every argument has to be a FIELD:VAL pair or a short form
+    if (len_trim(key) .eq. 0) then
+      write(std_e,'(3A)') 'ftsk: expected FIELD:VAL, got "', arg, '".'
+      return
     endif
-  else
-    ! older form: FIELD and then the value, asked for if missing
-    field = arg
-    if (nargs .ge. 4) then
-      val = f_join_arguments(4, nargs)
-    else
-      write(std_o,'(2A)', advance='no') 'New value for ', field//': '
-      read(std_i,'(A)', iostat=ios) input_text
-      if (ios .ne. 0) return
-      val = trim(input_text)
+    ! tags are collected, so that +a +b (or tag:a tag:b) sets both
+    if (trim(key) .eq. 'tag') then
+      tags = tags//','//trim(text)
+      cycle
     endif
-    call ftsk_set_field(task, field, val, status)
+    call ftsk_set_field(task, trim(key), trim(text), status)
     if (status .ne. 0) then
-      write(std_e,'(3A)') 'ftsk: invalid value for "', field, '".'
+      write(std_e,'(3A)') 'ftsk: invalid value for "', trim(key), '".'
+      return
+    endif
+  enddo
+  if (len(tags) .gt. 0) then
+    ! all collected tags are set at once
+    call ftsk_set_field(task, 'tag', tags(2:), status)
+    if (status .ne. 0) then
+      write(std_e,'(A)') 'ftsk: invalid value for "tag".'
       return
     endif
   endif
@@ -880,7 +852,7 @@ subroutine s_print_help()
   write(std_o,'(A)') ''
   write(std_o,'(A)') '    pr:1       :1      priority, 1 to 3 (1 = highest); pr:0 clears it'
   write(std_o,'(A)') '    sc:3               expected effort, 1 (small) to 3 (large); none = small'
-  write(std_o,'(A)') '    due:fri    @fri    due date: today, tomorrow, a weekday (the next one),'
+  write(std_o,'(A)') '    due:fri    @fri    due date: today, tomorrow, yesterday, a weekday (the next one),'
   write(std_o,'(A)') '                       +3d, +2w, +1m, 2026-12-31, or none'
   write(std_o,'(A)') '    tim:1400   _1400   time of day, four digits (0000-2359); needs a due date'
   write(std_o,'(A)') '    prog:40    %40     progress in percent, 0 to 99'
@@ -914,16 +886,16 @@ subroutine s_print_help()
   ! ---- list
   write(std_o,'(A)') 'LIST'
   write(std_o,'(A)') '  The words below filter and sort the output of list and archive.'
-  write(std_o,'(A)') '    tag:work    pr:1    due:today|week|overdue|none|DATE    re:any|none|1w    overdue    report'
-  write(std_o,'(A)') '    +work       :1      @today|@week|@overdue|@none|@DATE'
+  write(std_o,'(A)') '    tag:work    pr:1    due:today|overdue|none|DATE|FROM..TO    re:any|none|1w    overdue    report'
+  write(std_o,'(A)') '    +work       :1      @today|@overdue|@none|@DATE'
   write(std_o,'(A)') '    sort:due (default) | pr | tag | score'
   write(std_o,'(A)') '  Words that are not keywords are searched in the name and note.'
   write(std_o,'(A)') ''
   write(std_o,'(A)') '  Examples'
   write(std_o,'(A)') '    '//f_cmd('ftsk list')//' tag:work sort:pr'
   write(std_o,'(A)') '    '//f_cmd('ftsk list')//' overdue'
-  write(std_o,'(A)') '    '//f_cmd('ftsk list')//' due:week report'
-  write(std_o,'(A)') '    '//f_cmd('ftsk list')//' due:2026-12-24        DATE: 2026-12-24, tomorrow, fri, +3d ...'
+  write(std_o,'(A)') '    '//f_cmd('ftsk list')//' due:today..+1w report'
+  write(std_o,'(A)') '    '//f_cmd('ftsk list')//' due:2026-12-24        DATE: 2026-12-24, tomorrow, fri, +3d, -3d ...'
   write(std_o,'(A)') ''
   write(std_o,'(A)') 'The column headings (ID PR SC DUE TIM PROG RE TAG TASK) are the keywords above.'
   write(std_o,'(A)') ''

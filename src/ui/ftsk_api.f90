@@ -345,7 +345,7 @@ module ftsk_api
   !!
   !!     pr:1 .. pr:3    priority, 1 = highest (pr:0 = none)       short form  :1
   !!     sc:0 .. sc:3    scope, 1 = small ... 3 = large (0 = none) 
-  !!     due:DATE        today, tomorrow, fri, +3d, +2w, 2026-12-31, none   short form  @fri
+  !!     due:DATE        today, tomorrow, yesterday, fri, +3d, -3d, 2026-12-31, none   short form  @fri
   !!     tim:HHMM        time of day, four digits (0000-2359); needs due   short form  _1400
   !!     prog:0 .. 99    progress in percent                       short form  %40
   !!     tag:work        a tag (repeat it, or tag:work,home)       short form  +work
@@ -435,8 +435,9 @@ module ftsk_api
   !!
   !!     tag:work                       only tasks with that tag
   !!     pr:1                           only that priority (pr:0 = none set)
-  !!     due:today|week|overdue|none    only tasks due then (or just the word overdue)
-  !!     due:DATE                       only tasks due on that day (2026-12-24, tomorrow, fri, +3d)
+  !!     due:today|overdue|none         only tasks due then (or just the word overdue)
+  !!     due:FROM..TO                   only tasks due from one day to another, both included (+1d..+1w, fri..+2w)
+  !!     due:DATE                       only tasks due on that day (2026-12-24, tomorrow, yesterday, fri, +3d, -3d)
   !!     re:any|none|1w                 only repeating tasks, only tasks that do not repeat, or that repeat
   !!     sort:due|pr|tag|score          order (default due: overdue first, undated last)
   !!     any other word                 must occur in the name or note
@@ -520,9 +521,9 @@ module ftsk_api
     module procedure f_num2date
   end interface ftsk_num2date
 
-  !! Reads a date from text: YYYY-MM-DD, today, tomorrow, a weekday (mon ... sun, friday;
-  !! always the NEXT such day, never today), +Nd +Nw +Nm +Ny (from today), or none (an
-  !! all-zero date).
+  !! Reads a date from text: YYYY-MM-DD, today, tomorrow, yesterday, a weekday (mon ... sun,
+  !! friday; always the NEXT such day, never today), +Nd +Nw +Nm +Ny (from today), -Nd -Nw -Nm -Ny (back
+  !! from today), or none (an all-zero date).
   !!
   !!     call ftsk_str2date(text, date, status[, ref])
   !!

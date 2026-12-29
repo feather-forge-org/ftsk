@@ -291,9 +291,9 @@ end function f_add_period
 subroutine s_str2date(text, date, status, ref)
 
 ! ==== Description
-!! Reads a date. Accepted: YYYY-MM-DD, today, tomorrow, a weekday name (mon, fri,
+!! Reads a date. Accepted: YYYY-MM-DD, today, tomorrow, yesterday, a weekday name (mon, fri,
 !! friday ... = the NEXT such day, never today), +Nd / +Nw / +Nm / +Ny (days, weeks,
-!! months, years from today) and none (clears the date).
+!! months, years from today) and -Nd / -Nw / -Nm / -Ny (the same, back in time) and none (clears the date).
 !! "Today" is the real date, read from the clock on every call. `ref` is optional and
 !! only lets the tests pin "today" to a fixed date, so that their expected results do
 !! not change from day to day.
@@ -336,6 +336,9 @@ subroutine s_str2date(text, date, status, ref)
   elseif (t(1:nt) .eq. 'tomorrow') then
     date = f_num2date(f_date2num(base) + 1)
     status = 0
+  elseif (t(1:nt) .eq. 'yesterday') then
+    date = f_num2date(f_date2num(base) - 1)
+    status = 0
   elseif (nt .eq. 10 .and. t(5:5) .eq. '-' .and. t(8:8) .eq. '-') then
     ! YYYY-MM-DD
     if (.not. (f_all_digits(t(1:4)) .and. f_all_digits(t(6:7)) .and. f_all_digits(t(9:10)))) return
@@ -347,12 +350,13 @@ subroutine s_str2date(text, date, status, ref)
       return
     endif
     status = 0
-  elseif (nt .ge. 2 .and. (t(1:1) .eq. '+' .or. f_all_digits(t(1:1)))) then
-    ! +Nd, +Nw, +Nm, +Ny (the plus sign is optional; the digit test keeps "wed" a weekday)
+  elseif (nt .ge. 2 .and. (t(1:1) .eq. '+' .or. t(1:1) .eq. '-' .or. f_all_digits(t(1:1)))) then
+    ! +Nd, +Nw, +Nm, +Ny ahead or -Nd ... back from today (the plus sign is optional; the digit test keeps "wed" a weekday)
     i = 1
-    if (t(1:1) .eq. '+') i = 2
+    if (t(1:1) .eq. '+' .or. t(1:1) .eq. '-') i = 2
     call s_str2period(t(i:nt), n, unit, status)
     if (status .ne. 0) return
+    if (t(1:1) .eq. '-') n = -n
     date = f_add_period(base, unit, n)
   elseif (nt .ge. 3) then
     ! weekday name: any prefix of at least three letters ("fri", "thurs", "friday")

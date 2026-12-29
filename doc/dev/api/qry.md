@@ -4,7 +4,7 @@ title: "QRY: Queries"
 
 # QRY: Queries
 
-This is the API documentation for all procedures that filter and sort tasks (`due:week tag:work sort:score`) and compute the score.
+This is the API documentation for all procedures that filter and sort tasks (`due:today..+1w tag:work sort:score`) and compute the score.
 
 ## Parse Query
 
@@ -16,9 +16,10 @@ Reads filter words (as typed after `ftsk list`, or into the tui filter):
 ```text
 tag:work                       only tasks with that tag
 pr:1                           only that priority (pr:0 = none set)
-due:today|week|overdue|none    only tasks due then (or just the word overdue)
+due:today|overdue|none         only tasks due then (or just the word overdue)
+due:FROM..TO                   only tasks due from one day to another, both included (+1d..+1w, fri..+2w)
 re:any|none|1w                only repeating tasks, only tasks that do not repeat, or that repeat
-due:DATE                       only tasks due on that day (2026-12-24, tomorrow, fri, +3d)
+due:DATE                       only tasks due on that day (2026-12-24, tomorrow, yesterday, fri, +3d, -3d)
 sort:due|pr|tag|score          order (default due: overdue first, undated last)
 any other word                 must occur in the name or note
 ```

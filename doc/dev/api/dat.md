@@ -62,7 +62,7 @@ A rank-1 array with 3 elements of type `integer(ftsk_i4)`: year, month, day.
 ### `ftsk_str2date`
 
 #### Description
-Reads a date from text: YYYY-MM-DD, today, tomorrow, a weekday (mon ... sun, friday; always the NEXT such day, never today), +Nd +Nw +Nm +Ny (from today), or none (an all-zero date).
+Reads a date from text: YYYY-MM-DD, today, tomorrow, yesterday, a weekday (mon ... sun, friday; always the NEXT such day, never today), +Nd +Nw +Nm +Ny (from today), -Nd -Nw -Nm -Ny (back from today), or none (an all-zero date).
 
 #### Syntax
 `call ftsk_str2date(text, date, status[, ref])`
