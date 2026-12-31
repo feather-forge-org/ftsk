@@ -41,5 +41,5 @@ jobs:
         env:
           PREFIX_API_KEY: ${{ secrets.PREFIX_API_KEY }}
         run: >
-          pixi exec rattler-build upload prefix -c feather-forge
+          pixi exec rattler-build upload prefix -c sebastian-mutz/feather-forge
           output/*/*.conda
