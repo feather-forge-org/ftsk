@@ -4,6 +4,10 @@ title: TUI
 
 # Terminal User Interface (TUI)
 
+:::{note}
+Information about `task line` construction, filter and sorting options, date formats, data storage, etc. are relevant to all interfaces and therefore provided in the general [FTSK Reference](./ref.md).
+:::
+
 
 ## Window Tabs
 
@@ -79,4 +83,5 @@ The following are the general key bindings for the TUI:
 | `q` or Ctrl-C | quit |
 
 In a prompt: left/right, Home/End (or Ctrl-A/Ctrl-E), Backspace, Delete, Ctrl-U clears the line, Enter accepts, Esc cancels. A line with a mistake stays on screen with the error shown, so you can fix it. In `modify` the note is the end of the line, so text typed at the end becomes part of the note. The window size and the date are checked about once a second, so resizing redraws shortly after and the screen stays right past midnight. If the program is killed while the TUI is open and the terminal is left without echo, `stty sane` or `reset` restores it.
+
 

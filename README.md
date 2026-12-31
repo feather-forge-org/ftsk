@@ -4,6 +4,8 @@
 
 `FTSK - Fast Task` is Free and Open-Source Software (FOSS) that lets you manage your tasks efficiently. It is fast, lightweight, clutter-free, versatile, and powered by `Fortran`. Tasks are stored as simple `.json` files using [json-fortran](https://github.com/jacobwilliams/json-fortran). It comes with a Command Line Interface for creating and managing tasks, and offers a public application programming interface that lets you integrate `ftsk`'s functionality into your own software.
 
+If you want to use `ftsk` with a terminal user interface or graphical user interface, see the packages [`ftsk-tui`](https://github.com/sebastian-mutz/ftsk-tui) and [`ftsk-gui`](https://github.com/sebastian-mutz/ftsk-gui).
+
 
 ## <span style="color:#734f96">Commands</span>
 
@@ -72,18 +74,18 @@ ftsk new Write report :3 @fri +work                        # the same, with the 
 
 `list` and `archive` take any combination of:
 
-| Word | Effect |
+| Instruction | Effect |
 |---|---|
-| `tag:work` (`+work`) | only that tag |
-| `pr:1` (`:1`) | only that priority (`pr:0` = none set) |
+| `tag:[word]` (`+[word]`) | only tasks with that tag (`word`) |
+| `pr:N` (`:N`) | only tasks that priority (N=1-3); `pr:0` = none set |
 | `overdue` | only overdue tasks |
-| `due:today`, `due:none` (`@today` ...), `due:FROM..TO` (`due:today..+1w` ...) | by due date (`FROM..TO` filters by due dates within specified range) |
-| `re:any`, `re:none`, `re:1w` | only repeating tasks, only tasks that do not repeat, or only those with that repeat |
-| `due:2026-12-24`, `due:tomorrow`, `due:fri` (`@2026-12-24` ...) | tasks due on exactly that day (any date `due:` accepts) |
+| `due:[date]` (`@[date]`) | tasks due on exactly that day (see `dates` section for an overview of valid dates) |
+| `due:FROM..TO` | tasks with due date in the specified range `FROM` and `TO` are dates (e.g., `due:today..+3d`) |
+| `re:any`, `re:none`, `re:Np` | only repeating tasks, only tasks that do not repeat, or only those with that specified repeat peior (Np) |
 | `sort:due` (default) | overdue first, then by date, undated last; ties by priority |
 | `sort:pr` | priority 1 first, none last; ties by due date |
 | `sort:tag` | by first tag A-Z, untagged last |
-| `sort:score` | what deserves attention now (see below) |
+| `sort:score` | what deserves attention now (see `score` section for full explanation) |
 | any other word | must occur in the name or note |
 
 Example use:

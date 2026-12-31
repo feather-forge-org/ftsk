@@ -7,7 +7,7 @@ title: "Get"
 You can get, build and install the software with `Pixi` (recommended for most users) or `fpm`.
 
 
-## Build and Install `FTSK` (with CLI)
+## Build and Install `FTSK`
 
 To build and install `FTSK`, including the command line itnerface, see the guide [here](./cli.md).
 

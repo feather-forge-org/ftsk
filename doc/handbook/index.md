@@ -4,9 +4,9 @@ title: Handbook
 
 # Handbook
 
-## Cheat Sheet
+## General Reference
 
-This is a brief cheat sheet that includes all important commands and options that are relevant for all three user interfaces for `FTSK`. View it [here](./refcard.md).
+Information about `task line` construction, filter and sorting options, date formats, data storage, etc. are relevant to all interfaces and therefore provided in the general reference [here](./ref.md).
 
 ## FTSK-CLI
 
