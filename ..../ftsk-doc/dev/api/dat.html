@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DAT: Dates and Times &#8212; FTSK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=2befd341" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dev/api/dat';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/FTSK_icon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ROW: Rows" href="row.html" />
+    <link rel="prev" title="QRY: Queries" href="qry.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/FTSK_light.svg" class="logo__image only-light" alt="FTSK - Home"/>
+    <img src="../../_static/FTSK_dark.svg" class="logo__image only-dark pst-js-only" alt="FTSK - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get/index.html">
+    Get FTSK!
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../handbook/index.html">
+    Handbook
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sebastian-mutz/ftsk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get/index.html">
+    Get FTSK!
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../handbook/index.html">
+    Handbook
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sebastian-mutz/ftsk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">General Information</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../general/CONTRIBUTING.html">Contributing to FTSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/CODE_OF_CONDUCT.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/LICENCE.html">Licence</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details open><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="fio.html">FIO: Files and I/O</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tsk.html">TSK: Tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lin.html">LIN: Task Lines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qry.html">QRY: Queries</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">DAT: Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="row.html">ROW: Rows</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Autodocumentation</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../autodoc/ftsk_api.html">FTSK API (Interface)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../autodoc/ftsk_typ.html">FTSK_TYP (Derived Types)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../autodoc/ftsk_fio.html">FTSK_FIO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../autodoc/ftsk_tsk.html">FTSK_TSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../autodoc/ftsk_lin.html">FTSK_LIN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../autodoc/ftsk_qry.html">FTSK_QRY</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../autodoc/ftsk_dat.html">FTSK_DAT</a></li>
+</ul></details></li></ul></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Development</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">DAT: Dates and Times</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="dat-dates-and-times">
+<h1>DAT: Dates and Times<a class="headerlink" href="#dat-dates-and-times" title="Link to this heading">#</a></h1>
+<p>This is the API documentation for all procedures that handle dates, day numbers, periods and times of day.</p>
+<section id="today">
+<h2>Today<a class="headerlink" href="#today" title="Link to this heading">#</a></h2>
+<section id="ftsk-today">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_today</span></code><a class="headerlink" href="#ftsk-today" title="Link to this heading">#</a></h3>
+<section id="description">
+<h4>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h4>
+<p>Today’s date from the clock (read on every call).</p>
+</section>
+<section id="syntax">
+<h4>Syntax<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">ftsk_today(date)</span></code></p>
+</section>
+<section id="parameters">
+<h4>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h4>
+<p>None.</p>
+</section>
+<section id="returns">
+<h4>Returns<a class="headerlink" href="#returns" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. Year, month, day.</p>
+</section>
+</section>
+</section>
+<section id="date-to-day-number">
+<h2>Date to Day Number<a class="headerlink" href="#date-to-day-number" title="Link to this heading">#</a></h2>
+<section id="ftsk-date2num">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_date2num</span></code><a class="headerlink" href="#ftsk-date2num" title="Link to this heading">#</a></h3>
+<section id="id1">
+<h4>Description<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<p>Returns the Julian day number of a date.</p>
+</section>
+<section id="id2">
+<h4>Syntax<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">ftsk_date2num(date)</span></code></p>
+</section>
+<section id="id3">
+<h4>Parameters<a class="headerlink" href="#id3" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. Year, month, day.</p>
+</section>
+<section id="id4">
+<h4>Returns<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
+<p>A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The day number.</p>
+</section>
+</section>
+</section>
+<section id="day-number-to-date">
+<h2>Day Number to Date<a class="headerlink" href="#day-number-to-date" title="Link to this heading">#</a></h2>
+<section id="ftsk-num2date">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_num2date</span></code><a class="headerlink" href="#ftsk-num2date" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h4>Description<a class="headerlink" href="#id5" title="Link to this heading">#</a></h4>
+<p>Returns the date of a Julian day number. This is the inverse of <code class="docutils literal notranslate"><span class="pre">ftsk_date2num</span></code>.</p>
+</section>
+<section id="id6">
+<h4>Syntax<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span> <span class="pre">=</span> <span class="pre">ftsk_num2date(n)</span></code></p>
+</section>
+<section id="id7">
+<h4>Parameters<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">n</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The day number.</p>
+</section>
+<section id="id8">
+<h4>Returns<a class="headerlink" href="#id8" title="Link to this heading">#</a></h4>
+<p>A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>: year, month, day.</p>
+</section>
+</section>
+</section>
+<section id="text-to-date">
+<h2>Text to Date<a class="headerlink" href="#text-to-date" title="Link to this heading">#</a></h2>
+<section id="ftsk-str2date">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_str2date</span></code><a class="headerlink" href="#ftsk-str2date" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h4>Description<a class="headerlink" href="#id9" title="Link to this heading">#</a></h4>
+<p>Reads a date from text: YYYY-MM-DD, today, tomorrow, yesterday, a weekday (mon … sun, friday; always the NEXT such day, never today), +Nd +Nw +Nm +Ny (from today), -Nd -Nw -Nm -Ny (back from today), or none (an all-zero date).</p>
+</section>
+<section id="id10">
+<h4>Syntax<a class="headerlink" href="#id10" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">ftsk_str2date(text,</span> <span class="pre">date,</span> <span class="pre">status[,</span> <span class="pre">ref])</span></code></p>
+</section>
+<section id="id11">
+<h4>Parameters<a class="headerlink" href="#id11" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">text</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=*)</span></code>. The text.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ref</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>.</p>
+</section>
+<section id="id12">
+<h4>Returns<a class="headerlink" href="#id12" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>: year, month, day.</p>
+<p><code class="docutils literal notranslate"><span class="pre">status</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer</span></code>. 0 = ok, 1 = not understood.</p>
+</section>
+</section>
+</section>
+<section id="date-to-text">
+<h2>Date to Text<a class="headerlink" href="#date-to-text" title="Link to this heading">#</a></h2>
+<section id="ftsk-date2str">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_date2str</span></code><a class="headerlink" href="#ftsk-date2str" title="Link to this heading">#</a></h3>
+<section id="id13">
+<h4>Description<a class="headerlink" href="#id13" title="Link to this heading">#</a></h4>
+<p>A date as YYYY-MM-DD; an empty string for a date that is not set.</p>
+</section>
+<section id="id14">
+<h4>Syntax<a class="headerlink" href="#id14" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">text</span> <span class="pre">=</span> <span class="pre">ftsk_date2str(date)</span></code></p>
+</section>
+<section id="id15">
+<h4>Parameters<a class="headerlink" href="#id15" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>: year, month, day.</p>
+</section>
+<section id="id16">
+<h4>Returns<a class="headerlink" href="#id16" title="Link to this heading">#</a></h4>
+<p>An allocatable scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=:)</span></code>.</p>
+</section>
+</section>
+</section>
+<section id="text-to-time">
+<h2>Text to Time<a class="headerlink" href="#text-to-time" title="Link to this heading">#</a></h2>
+<section id="ftsk-str2time">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_str2time</span></code><a class="headerlink" href="#ftsk-str2time" title="Link to this heading">#</a></h3>
+<section id="id17">
+<h4>Description<a class="headerlink" href="#id17" title="Link to this heading">#</a></h4>
+<p>Reads a time of day written as exactly four digits, HHMM (0000 to 2359). An empty text or none gives -1 (not set). Returns the time as an integer.</p>
+</section>
+<section id="id18">
+<h4>Syntax<a class="headerlink" href="#id18" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">ftsk_str2time(text,</span> <span class="pre">time,</span> <span class="pre">status)</span></code></p>
+</section>
+<section id="id19">
+<h4>Parameters<a class="headerlink" href="#id19" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">text</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=*)</span></code>. The text, e.g. 1400.</p>
+</section>
+<section id="id20">
+<h4>Returns<a class="headerlink" href="#id20" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">time</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The time as HHMM (1400), -1 = not set.</p>
+<p><code class="docutils literal notranslate"><span class="pre">status</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer</span></code>. 0 = ok, 1 = not a time.</p>
+</section>
+</section>
+</section>
+<section id="time-to-text">
+<h2>Time to Text<a class="headerlink" href="#time-to-text" title="Link to this heading">#</a></h2>
+<section id="ftsk-time2str">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_time2str</span></code><a class="headerlink" href="#ftsk-time2str" title="Link to this heading">#</a></h3>
+<section id="id21">
+<h4>Description<a class="headerlink" href="#id21" title="Link to this heading">#</a></h4>
+<p>Returns the time as text (passed as a four digit integer in format HHMM); an empty string for a time that is not set (-1).</p>
+</section>
+<section id="id22">
+<h4>Syntax<a class="headerlink" href="#id22" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">text</span> <span class="pre">=</span> <span class="pre">ftsk_time2str(time)</span></code></p>
+</section>
+<section id="id23">
+<h4>Parameters<a class="headerlink" href="#id23" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">time</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The time as HHMM, -1 = not set.</p>
+</section>
+<section id="id24">
+<h4>Returns<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
+<p>An allocatable scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=:)</span></code>. The text.</p>
+</section>
+</section>
+</section>
+<section id="date-key">
+<h2>Date Key<a class="headerlink" href="#date-key" title="Link to this heading">#</a></h2>
+<section id="ftsk-date2key">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_date2key</span></code><a class="headerlink" href="#ftsk-date2key" title="Link to this heading">#</a></h3>
+<section id="id25">
+<h4>Description<a class="headerlink" href="#id25" title="Link to this heading">#</a></h4>
+<p>Returns a key; an integer that sorts like the date (0 for a date that is not set). You can use it to ask “is a date set?” (<code class="docutils literal notranslate"><span class="pre">ftsk_date2key(date)</span> <span class="pre">.ne.</span> <span class="pre">0</span></code>) or to compare dates.</p>
+</section>
+<section id="id26">
+<h4>Syntax<a class="headerlink" href="#id26" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">=</span> <span class="pre">ftsk_date2key(date)</span></code></p>
+</section>
+<section id="id27">
+<h4>Parameters<a class="headerlink" href="#id27" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>: year, month, day.</p>
+</section>
+<section id="id28">
+<h4>Returns<a class="headerlink" href="#id28" title="Link to this heading">#</a></h4>
+<p>A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>.</p>
+</section>
+</section>
+</section>
+<section id="weekday-abbreviation">
+<h2>Weekday Abbreviation<a class="headerlink" href="#weekday-abbreviation" title="Link to this heading">#</a></h2>
+<section id="ftsk-num2abb">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_num2abb</span></code><a class="headerlink" href="#ftsk-num2abb" title="Link to this heading">#</a></h3>
+<section id="id29">
+<h4>Description<a class="headerlink" href="#id29" title="Link to this heading">#</a></h4>
+<p>Returns the three-letter weekday name (Mon, Tue …) of a day number.</p>
+</section>
+<section id="id30">
+<h4>Syntax<a class="headerlink" href="#id30" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">abbr</span> <span class="pre">=</span> <span class="pre">ftsk_num2abb(n)</span></code></p>
+</section>
+<section id="id31">
+<h4>Parameters<a class="headerlink" href="#id31" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">n</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The (Julian) day number.</p>
+</section>
+<section id="id32">
+<h4>Returns<a class="headerlink" href="#id32" title="Link to this heading">#</a></h4>
+<p>A scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=3)</span></code>. The weekday name.</p>
+</section>
+</section>
+</section>
+<section id="weekday">
+<h2>Weekday<a class="headerlink" href="#weekday" title="Link to this heading">#</a></h2>
+<section id="ftsk-weekday">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_weekday</span></code><a class="headerlink" href="#ftsk-weekday" title="Link to this heading">#</a></h3>
+<section id="id33">
+<h4>Description<a class="headerlink" href="#id33" title="Link to this heading">#</a></h4>
+<p>Returns the weekday of a day number: 1 = Monday … 7 = Sunday.</p>
+</section>
+<section id="id34">
+<h4>Syntax<a class="headerlink" href="#id34" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">=</span> <span class="pre">ftsk_weekday(n)</span></code></p>
+</section>
+<section id="id35">
+<h4>Parameters<a class="headerlink" href="#id35" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">n</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The (Julian) day number.</p>
+</section>
+<section id="id36">
+<h4>Returns<a class="headerlink" href="#id36" title="Link to this heading">#</a></h4>
+<p>A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. 1 to 7.</p>
+</section>
+</section>
+</section>
+<section id="days-in-month">
+<h2>Days in Month<a class="headerlink" href="#days-in-month" title="Link to this heading">#</a></h2>
+<section id="ftsk-days-in-month">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_days_in_month</span></code><a class="headerlink" href="#ftsk-days-in-month" title="Link to this heading">#</a></h3>
+<section id="id37">
+<h4>Description<a class="headerlink" href="#id37" title="Link to this heading">#</a></h4>
+<p>Returns the number of days in a month. Leap years are considered.</p>
+</section>
+<section id="id38">
+<h4>Syntax<a class="headerlink" href="#id38" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">ftsk_days_in_month(y,</span> <span class="pre">m)</span></code></p>
+</section>
+<section id="id39">
+<h4>Parameters<a class="headerlink" href="#id39" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">y</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The year.</p>
+<p><code class="docutils literal notranslate"><span class="pre">m</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The month, 1 to 12.</p>
+</section>
+<section id="id40">
+<h4>Returns<a class="headerlink" href="#id40" title="Link to this heading">#</a></h4>
+<p>A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code> with value in the range of 28 to 31.</p>
+</section>
+</section>
+</section>
+<section id="valid-date">
+<h2>Valid Date<a class="headerlink" href="#valid-date" title="Link to this heading">#</a></h2>
+<section id="ftsk-valid-date">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_valid_date</span></code><a class="headerlink" href="#ftsk-valid-date" title="Link to this heading">#</a></h3>
+<section id="id41">
+<h4>Description<a class="headerlink" href="#id41" title="Link to this heading">#</a></h4>
+<p>True if the date exists (year 1 to 9999).</p>
+</section>
+<section id="id42">
+<h4>Syntax<a class="headerlink" href="#id42" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">ok</span> <span class="pre">=</span> <span class="pre">ftsk_valid_date(date)</span></code></p>
+</section>
+<section id="id43">
+<h4>Parameters<a class="headerlink" href="#id43" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. Year, month, day.</p>
+</section>
+<section id="id44">
+<h4>Returns<a class="headerlink" href="#id44" title="Link to this heading">#</a></h4>
+<p>A scalar of type <code class="docutils literal notranslate"><span class="pre">logical</span></code>.</p>
+</section>
+</section>
+</section>
+<section id="add-period">
+<h2>Add Period<a class="headerlink" href="#add-period" title="Link to this heading">#</a></h2>
+<section id="ftsk-add-period">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_add_period</span></code><a class="headerlink" href="#ftsk-add-period" title="Link to this heading">#</a></h3>
+<section id="id45">
+<h4>Description<a class="headerlink" href="#id45" title="Link to this heading">#</a></h4>
+<p>A date plus k days (d), weeks (w), months (m) or years (y). Months and years clamp the day to the target month (31 Jan + 1 month = 28 or 29 Feb).</p>
+</section>
+<section id="id46">
+<h4>Syntax<a class="headerlink" href="#id46" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">later</span> <span class="pre">=</span> <span class="pre">ftsk_add_period(date,</span> <span class="pre">unit,</span> <span class="pre">k)</span></code></p>
+</section>
+<section id="id47">
+<h4>Parameters<a class="headerlink" href="#id47" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>: year, month, day.</p>
+<p><code class="docutils literal notranslate"><span class="pre">unit</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=1)</span></code>. D, w, m or y.</p>
+<p><code class="docutils literal notranslate"><span class="pre">k</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. How many (negative goes back).</p>
+</section>
+<section id="id48">
+<h4>Returns<a class="headerlink" href="#id48" title="Link to this heading">#</a></h4>
+<p>A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The new date.</p>
+</section>
+</section>
+</section>
+<section id="add-months">
+<h2>Add Months<a class="headerlink" href="#add-months" title="Link to this heading">#</a></h2>
+<section id="ftsk-add-months">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_add_months</span></code><a class="headerlink" href="#ftsk-add-months" title="Link to this heading">#</a></h3>
+<section id="id49">
+<h4>Description<a class="headerlink" href="#id49" title="Link to this heading">#</a></h4>
+<p>A date plus k months; the day is adjusted to the length of the target month.</p>
+</section>
+<section id="id50">
+<h4>Syntax<a class="headerlink" href="#id50" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">later</span> <span class="pre">=</span> <span class="pre">ftsk_add_months(date,</span> <span class="pre">k)</span></code></p>
+</section>
+<section id="id51">
+<h4>Parameters<a class="headerlink" href="#id51" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">date</span></code>: A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>: year, month, day.</p>
+<p><code class="docutils literal notranslate"><span class="pre">k</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. Months to add (negative goes back).</p>
+</section>
+<section id="id52">
+<h4>Returns<a class="headerlink" href="#id52" title="Link to this heading">#</a></h4>
+<p>A rank-1 array with 3 elements of type <code class="docutils literal notranslate"><span class="pre">integer(ftsk_i4)</span></code>. The new date.</p>
+</section>
+</section>
+</section>
+<section id="lower-case">
+<h2>Lower Case<a class="headerlink" href="#lower-case" title="Link to this heading">#</a></h2>
+<section id="ftsk-lower">
+<h3><code class="docutils literal notranslate"><span class="pre">ftsk_lower</span></code><a class="headerlink" href="#ftsk-lower" title="Link to this heading">#</a></h3>
+<section id="id53">
+<h4>Description<a class="headerlink" href="#id53" title="Link to this heading">#</a></h4>
+<p>Text in lower case (letters A-Z only). This is used comparing what the user typed with a reference string.</p>
+</section>
+<section id="id54">
+<h4>Syntax<a class="headerlink" href="#id54" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">out</span> <span class="pre">=</span> <span class="pre">ftsk_lower(s)</span></code></p>
+</section>
+<section id="id55">
+<h4>Parameters<a class="headerlink" href="#id55" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">s</span></code>: A scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=*)</span></code>. The text.</p>
+</section>
+<section id="id56">
+<h4>Returns<a class="headerlink" href="#id56" title="Link to this heading">#</a></h4>
+<p>A scalar of type <code class="docutils literal notranslate"><span class="pre">character(len=len(s)</span></code>. )  the text in lower case.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#today">Today</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-today"><code class="docutils literal notranslate"><span class="pre">ftsk_today</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#returns">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#date-to-day-number">Date to Day Number</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-date2num"><code class="docutils literal notranslate"><span class="pre">ftsk_date2num</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#day-number-to-date">Day Number to Date</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-num2date"><code class="docutils literal notranslate"><span class="pre">ftsk_num2date</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-to-date">Text to Date</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-str2date"><code class="docutils literal notranslate"><span class="pre">ftsk_str2date</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#date-to-text">Date to Text</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-date2str"><code class="docutils literal notranslate"><span class="pre">ftsk_date2str</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-to-time">Text to Time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-str2time"><code class="docutils literal notranslate"><span class="pre">ftsk_str2time</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-to-text">Time to Text</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-time2str"><code class="docutils literal notranslate"><span class="pre">ftsk_time2str</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#date-key">Date Key</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-date2key"><code class="docutils literal notranslate"><span class="pre">ftsk_date2key</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weekday-abbreviation">Weekday Abbreviation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-num2abb"><code class="docutils literal notranslate"><span class="pre">ftsk_num2abb</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weekday">Weekday</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-weekday"><code class="docutils literal notranslate"><span class="pre">ftsk_weekday</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#days-in-month">Days in Month</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-days-in-month"><code class="docutils literal notranslate"><span class="pre">ftsk_days_in_month</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#valid-date">Valid Date</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-valid-date"><code class="docutils literal notranslate"><span class="pre">ftsk_valid_date</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-period">Add Period</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-add-period"><code class="docutils literal notranslate"><span class="pre">ftsk_add_period</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id47">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id48">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-months">Add Months</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-add-months"><code class="docutils literal notranslate"><span class="pre">ftsk_add_months</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id49">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id50">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id51">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id52">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lower-case">Lower Case</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftsk-lower"><code class="docutils literal notranslate"><span class="pre">ftsk_lower</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id53">Description</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id54">Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id55">Parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id56">Returns</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/dev/api/dat.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sebastian G. Mutz.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

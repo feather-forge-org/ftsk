@@ -26,7 +26,7 @@ A complete list of public-facing procedures can be found [here](../dev/index.md)
 
 ## Terms of Use
 
-FTSK is very permissively licenced. You can find more information about that [here](../dev/general/LICENCE.md). If you use it for your project, please cite it as shown [here](./../index.rst).
+FTSK is very permissively licenced. You can find more information about that [here](../dev/general/LICENCE.md). 
 
 ## Contributing
 
@@ -37,7 +37,7 @@ If you're interested in contributing to the project, please read the contributor
 :maxdepth: 2
 :hidden:
 
-refcard
+ref
 cli
 tui
 gui

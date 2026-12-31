@@ -4,6 +4,7 @@
 
 `FTSK - Fast Task` is Free and Open-Source Software (FOSS) that lets you manage your tasks efficiently. It is fast, lightweight, clutter-free, versatile, and powered by `Fortran`. Tasks are stored as simple `.json` files using [json-fortran](https://github.com/jacobwilliams/json-fortran). It comes with a Command Line Interface for creating and managing tasks, and offers a public application programming interface that lets you integrate `ftsk`'s functionality into your own software.
 
+
 ## <span style="color:#734f96">Commands</span>
 
 The following can be done through the Command Line Interface (CLI).
@@ -30,13 +31,13 @@ The following can be done through the Command Line Interface (CLI).
 
 A full `task line` can look like this: `Feed birbs due:today re:1d note:This is important!`. The task's name will be set to "Feed birbs", the due day will be set to today, the tasks repeats every day, and a note is added that read "This is important!". Plain words make up the name; keywords set the other fields. Keywords can be written in any case, anywhere before `note:`.
 
-### Reference Card ("Cheat Sheet")
+### Cheat Sheet
 
 | Keyword | Short | Meaning     | Possible Values                                                              |
 | ------- | ----- | ----------- | ---------------------------------------------------------------------------- |
 | `pr:`   | `:`   | priority    | `1` (highest) to `3` (lowest).                                               |
 | `sc:`   |       | scope       | `1` (small) to `3` (large).                                                  |
-| `due:`  | `@`   | due date    | `today`, `tomorrow`, a weekday (e.g., `fri`), a date (`YYYY-MM-DD`), a specified period (e.g., `+3d`, `+2w`, `+1y`), or `none`. |
+| `due:`  | `@`   | due date    | `today`, `tomorrow`, `yesterday`, a weekday (e.g., `fri`), a date (`YYYY-MM-DD`), a specified period (e.g., `-3d`, `+2w`, `+1y`), or `none`. |
 | `tim:`  | `_`   | time of day | Four digit time (`HHMM`); needs a due date.                                  |
 | `prog:` | `%`   | progress    | Percentage (`0` to `99`; finishing a task puts it at `100`).                 |
 | `tag:`  | `+`   | tags        | One word or several words separated by commas (e.g., `code,work`). The keyword can also be used multiple times (e.g., `tag:code tag:work`). |
@@ -52,13 +53,13 @@ The short forms and the long forms mean the same and can be mixed: `ftsk new tes
 
 ### View Dashboard (`ftsk`)
 
-```bash
-ftsk                                                       # dashboard: overdue, due today, upcoming
-```
-
-`ftsk` with no arguments shows the counts, then **OVERDUE**, **DUE TODAY** and **UPCOMING** (the next five tasks with a due date after today).
+Typing `ftsk` with no arguments shows the counts, then **OVERDUE**, **DUE TODAY** and **UPCOMING** (the next five tasks with a due date after today).
 
 ### Create New Tasks (`new`)
+
+The command `ftsk new` creates a new task. It should be followed by a task line that begins with a task title and may be followed by any combination of valid keywords.
+
+Example use:
 
 ```bash
 ftsk new Feed pigeons due:today re:1d note:They need seeb! # name, due date, repeat period, and note 
@@ -76,7 +77,7 @@ ftsk new Write report :3 @fri +work                        # the same, with the 
 | `tag:work` (`+work`) | only that tag |
 | `pr:1` (`:1`) | only that priority (`pr:0` = none set) |
 | `overdue` | only overdue tasks |
-| `due:today`, `due:week`, `due:overdue`, `due:none` (`@today` ...) | by due date (`week` = today through 7 days ahead) |
+| `due:today`, `due:none` (`@today` ...), `due:FROM..TO` (`due:today..+1w` ...) | by due date (`FROM..TO` filters by due dates within specified range) |
 | `re:any`, `re:none`, `re:1w` | only repeating tasks, only tasks that do not repeat, or only those with that repeat |
 | `due:2026-12-24`, `due:tomorrow`, `due:fri` (`@2026-12-24` ...) | tasks due on exactly that day (any date `due:` accepts) |
 | `sort:due` (default) | overdue first, then by date, undated last; ties by priority |
@@ -97,6 +98,7 @@ ftsk list due:2026-12-24
 
 The columns in the displayed lists are `ID PR SC DUE TIM PROG RE TAG TASK`; ID is the task ID, TASK is the task name, and the rest correspond to the keywords described in earlier sections. 
 
+
 ### Modify Tasks (`modify`)
 
 The command `modify` is simply a way to edit the `task line`. You can use it to modify or add attributes of existing tasks.
@@ -113,9 +115,11 @@ Nothing is saved unless every value is valid.
 
 ### Finish Tasks (`finish`) and Repeated Tasks
 
+Tasks can be finished with the `finish` command. 
+
 ```bash
-ftsk finish report                                         # finish (matches the start of a unique name)
-ftsk finish 45                                             # finish task with ID number 45
+ftsk finish report # finish (matches the start of a unique name)
+ftsk finish 45     # finish task with ID number 45
 ```
 
 Finishing a task moves it to `archive.json`. `ftsk archive clear` deletes the whole archive after a yes/no question; the IDs it held can then be used again. If the finished task has a `repeat` attribute, the next occurrence is created as a new task with the same name, note, priority, tags and repeat:
@@ -146,9 +150,9 @@ Typing `ftsk config` brings up configuration options. You can change your user d
 The following are valid entries for dates:
 
 - An iso date in the format YYYY-MM-DD (e.g., `2026-12-31`).
-- `today`, `tomorrow`, and `none`.
+- `today`, `tomorrow`, `yesterday`, and `none`.
 - A weekday (`fri`, `friday`, `thu` ...) weekday always means the **next** such day, never today; e.g., on a Friday, `due:fri` is a week away. 
-- A specified time period from today written as +Np, where N is the number and p is the period. E.g., `+3d`, `+2w`, `+1m`, `+1y`. `+1d` is the same as tomorrow. Valid periods are `d`(days), `w`(weeks), `m`(months), and `y`(years). 
+- A specified time period from today written as +Np or -Np, where N is the number and p is the period. E.g., `-3d`, `+2w`, `+1m`, `+1y`. `+1d` is the same as `tomorrow`, `-1d` is the same as `yesterday`. Valid periods are `d`(days), `w`(weeks), `m`(months), and `y`(years). 
 
 
 **Note**:
@@ -206,7 +210,7 @@ A single task entry in `tasks.json` may look like this:
 Dates are in `"YYYY-MM-DD"` strings, `""` when not set. Every key is always written, even when empty (`tags` is then `[]`). Priority is 1 (highest) to 3 (lowest), 0 = unset; `repeat` is `""`(empty) or uses the specified (e.g., `"2d"`). 
 
 
-### Perfect Compatibility between FTSK, FTSK-TUI and FTSK-TUI
+### Compatibility between FTSK, FTSK-TUI and FTSK-TUI
 
 All versions of `FTSK` (`ftsk`, `ftsk.tui` and `ftsk-gui`) share the same style of configuration files and task storage. If the user directories are set to the same (or left as default), you can manage the same tasks with different interfaces (CLI, TUI, GUI). For example, a task created through command line will show up in the TUI and GUI versions, and vice versa.
 
@@ -226,9 +230,17 @@ Keywords can be in any case and anywhere before the note. Any other word, includ
 
 ## <span style="color:#734f96">Using the FTSK API</span>
 
-`FTSK` also offers a public API, so you can build your own apps around its functionality. To do so, add `ftsk` as an fpm dependency (`ftsk = { path = "../ftsk" }`) and write `use :: ftsk_api`. That module (`src/ui/ftsk_api.f90`) is the interface, and the only one you need: every name starts with `ftsk_` (to avoid name conflicts) and is a generic interface to a procedure of the modules below, nothing is added. Every interface is documented in that file (what it does, the call, each argument with intent and type). Nothing in it prints; errors come back in `status` (and `msg`).
+`FTSK` also offers a public API, so you can build your own apps around its functionality. To do so, add `ftsk` as an fpm dependency in your fpm.toml file:
+
+```toml
+[dependencies]
+ftsk = { git = "https://github.com/sebastian-mutz/ftsk.git" }
+```
+
+In your code, `use :: ftsk_api`. That module (`src/ui/ftsk_api.f90`) is the interface, and the only one you need: every name starts with `ftsk_` (to avoid name conflicts) and is a generic interface. Every interface is documented in that file (what it does, the call, each argument with intent and type). Nothing in it prints; errors come back in `status` (and `msg`).
 
 The command line interface (`ftsk_cli`) uses only `ftsk_api`, so it is a working example. 
+
 
 ### Hints
 
@@ -260,3 +272,68 @@ src/ui/   ftsk_api      the interface (ftsk_* names, see above); the command lin
           ftsk_cli      command line, written only against ftsk_api
 test/     test_dat      test_lin  test_qry  test_tsk  test_api      (fpm test)
 ```
+
+### Licence
+
+`ftsk-tui` is released under the MIT licence.
+
+
+## <span style="color:#734f96">Get and Install</span>
+
+### Single Line Install
+
+To skip building, install the ready-made package from the channel:
+
+```sh
+pixi global install -c https://prefix.dev/channels/@sebastian-mutz/feather-forge/ -c conda-forge ftsk
+```
+
+### Build, Run and Install (Pixi)
+
+[Pixi](https://pixi.sh) provides the compiler, fpm and all other tools from conda-forge, so
+nothing else needs to be installed. In the folder of the package:
+
+```sh
+pixi run update               # fetch or refresh the dependencies
+pixi run build                # build ftsk
+pixi run cli                  # run it (arguments are passed on, e.g. `pixi run cli list`)
+pixi run install              # build and copy ftsk to ~/.local/bin
+pixi run install /usr/local   # ... or to another prefix (/usr/local/bin)
+```
+
+`build`, `cli` and `install` run `update` first. The installed program finds its libraries
+through the pixi environment of the package folder, so keep the folder after installing.
+
+### Build, Run and Install (FPM)
+
+Requires a Fortran compiler (gfortran), the [Fortran Package Manager](https://github.com/fortran-lang/fpm) and git (fpm fetches JSON-Fortran 9.3.1).
+
+In the folder of the package, you can ...
+
+1. ... build the package with:
+
+    ```sh
+    fpm build --profile release                      # compile only
+    ```
+
+2. ... run the package (without installation) with:
+
+    ```sh
+    fpm run --profile release -- list                # build if needed, then run from the build folder (arguments after `--`)
+    ```
+
+3. ... or install the package with:
+
+    ```sh
+    fpm install --profile release --prefix ~/.local  # build if needed, then copy ftsk to ~/.local/bin
+    ```
+
+`--profile release` makes an optimised build (without it fpm makes a slower debug build); use it in every command so the build is reused. The tests run with `fpm test`.
+
+### Use FTSK
+
+Once installed, you simply run the command `ftsk` in a terminal (see commands below).
+
+### Supported Platforms
+
+`FTSK` currently work on Linux distributions and macOS.

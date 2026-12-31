@@ -6,33 +6,35 @@ title: "Development"
 
 These pages are for developers looking to contribute to `FTSK` or build their own applications on top of it. They include a guide to `FTSK`'s public API (Application Programming Interface), the interface for programmes using ftsk as a library, and the automatically generated documentation for core modules. The command line interface (CLI) and terminal user interface (TUI) use these interfaces and demonstrate working examples of how to use them in your own application.
 
+
 ## General Information
 
 Follow these links for information on [how to contribute](general/CONTRIBUTING.md), our [code of conduct](general/CODE_OF_CONDUCT.md), and [licence](general/LICENCE.md).
 
-## Use FTSK for Your Project
 
-You use `FTSK` like any other Fortran library. If you use the fortran package manager (`FPM`), you simply add the library as a dependency in your `fpm.toml`:
+## Using the FTSK API
+
+`FTSK` also offers a public API, so you can build your own apps around its functionality. To do so, add `ftsk` as an fpm dependency in your fpm.toml file:
 
 ```toml
 [dependencies]
 ftsk = { git = "https://github.com/sebastian-mutz/ftsk.git" }
 ```
 
-Then, you use the one public module:
+In your code, `use :: ftsk_api`. That module (`src/ui/ftsk_api.f90`) is the interface, and the only one you need: every name starts with `ftsk_` (to avoid name conflicts) and is a generic interface. Every interface is documented in that file (what it does, the call, each argument with intent and type). Nothing in it prints; errors come back in `status` (and `msg`).
 
-```fortran
-program demo
-  use :: ftsk_api
-  implicit none
-  integer(ftsk_i4) :: id
-  integer          :: status
-  character(len=200) :: msg
+The command line interface (`ftsk_cli`) uses only `ftsk_api`, so it is a working example. 
 
-  call ftsk_load_config()
-  call ftsk_add_task('Write report pr:2 due:fri', id, status, msg)
-end program demo
-```
+### Hints
+
+- Call `ftsk_load_config` or `ftsk_set_task_directory` first. With `persist = .false.` the user's `config.json` is not touched.
+- Every call reads and writes the JSON files; there is no in-memory handle and no locking, so two programs changing the tasks at the same moment can lose an update (the files themselves are replaced whole, never half-written).
+- Lists that come back (`tasks`, `found`) are allocated by the procedure. Day numbers are Julian day numbers, weekdays run 1 (Monday) to 7 (Sunday), a date that is all zero is "not set".
+- `ftsk_fio` writes a line to standard error when a file cannot be read or written.
+- The row procedures and the terminal codes are part of the interface so that programs built on the library can print the same rows as the command line; a program that does not print to a terminal can ignore them.
+- `test/test_api.f90` shows the main groups in use.
+
+For detailed API documentation, see the associated docs.
 
 ## API Reference
 
@@ -44,6 +46,7 @@ Everything is provided by one module, `ftsk_api`. Every name starts with `ftsk_`
 - `QRY`: Queries (filters, sort orders, score). Read more [here](api/qry.md).
 - `DAT`: Dates and times (day numbers, periods, time). Read more [here](api/dat.md).
 - `ROW`: Rows (one-line display of a task). Read more [here](api/row.md).
+
 
 ## Autodocumentation
 

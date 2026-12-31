@@ -4,13 +4,29 @@ title: "Get"
 
 # Get FTSK!
 
-## Build and Install with Pixi
+You can get, build and install the software with `Pixi` (recommended for most users) or `fpm`.
 
-To build and install `FTSK` with `Pixi`, see the guide [here](./pixi.md).
 
-## Build and Install with FPM
+## Build and Install `FTSK` (with CLI)
 
-To build and install `FTSK` and its user interfaces with the Fortran Package Manager (`FPM`), see the guide [here](./fpm.md).
+To build and install `FTSK`, including the command line itnerface, see the guide [here](./cli.md).
+
+![cli screen](./../media/screens/cli_example.png)
+
+
+## Build and Install `FTSK-TUI`
+
+To build and install `FTSK-TUI`, i.e. `FTSK` with a terminal user interface, see the guide [here](./tui.md).
+
+![tui screen](./../media/screens/tui_example.png)
+
+
+## Build and Install `FTSK-GUI`
+
+To build and install `FTSK-GUI`, i.e. `FTSK` with a graphical user interface, see the guide [here](./gui.md).
+
+![gui screen](./../media/screens/gui_example.png)
+
 
 ## Download Source
 
@@ -23,6 +39,8 @@ You can download the source code directly:
 :maxdepth: 2
 :hidden:
 
-fpm
+cli
+tui
+gui
 ```
 

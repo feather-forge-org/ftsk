@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>FTSK API (Interface) &#8212; FTSK</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/style.css?v=2befd341" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dev/autodoc/ftsk_api';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/FTSK_icon.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="FTSK_TYP (Derived Types)" href="ftsk_typ.html" />
+    <link rel="prev" title="ROW: Rows" href="../api/row.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/FTSK_light.svg" class="logo__image only-light" alt="FTSK - Home"/>
+    <img src="../../_static/FTSK_dark.svg" class="logo__image only-dark pst-js-only" alt="FTSK - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get/index.html">
+    Get FTSK!
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../handbook/index.html">
+    Handbook
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sebastian-mutz/ftsk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../get/index.html">
+    Get FTSK!
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../handbook/index.html">
+    Handbook
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/sebastian-mutz/ftsk" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="list-caption"><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">General Information</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../general/CONTRIBUTING.html">Contributing to FTSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/CODE_OF_CONDUCT.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../general/LICENCE.html">Licence</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api/fio.html">FIO: Files and I/O</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/tsk.html">TSK: Tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/lin.html">LIN: Task Lines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/qry.html">QRY: Queries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/dat.html">DAT: Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/row.html">ROW: Rows</a></li>
+</ul></details></li><li class="toctree-l0 has-children"><details open><summary><p aria-level="2" class="caption" role="heading"><span class="caption-text">Autodocumentation</span></p><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">FTSK API (Interface)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ftsk_typ.html">FTSK_TYP (Derived Types)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ftsk_fio.html">FTSK_FIO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ftsk_tsk.html">FTSK_TSK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ftsk_lin.html">FTSK_LIN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ftsk_qry.html">FTSK_QRY</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ftsk_dat.html">FTSK_DAT</a></li>
+</ul></details></li></ul></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Development</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">FTSK API (Interface)</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ftsk-api-interface">
+<h1>FTSK API (Interface)<a class="headerlink" href="#ftsk-api-interface" title="Link to this heading">#</a></h1>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The public interface of ftsk is described in the <a class="reference internal" href="../index.html"><span class="doc">API reference</span></a>.</p>
+</div>
+<section id="f-module-ftsk-api">
+<h2>ftsk_api (module)<a class="headerlink" href="#f-module-ftsk-api" title="Link to this heading">#</a></h2>
+<p class="section-subtitle">Interfaces</p>
+<section id="f-interface-ftsk-api-ftsk-load-config">
+<h3>ftsk_load_config (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-load-config" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Finds the directories and reads config.json. Call it once at the start.
+The base directory is $FTSK_DIR, otherwise ~/.ftsk. Tasks live in its subfolder
+<cite>ftsk_user</cite> unless config.json names another <cite>task_directory</cite>; config.json also holds
+<cite>colors</cite> (“ansi” or “palette”).</p>
+<p>call ftsk_load_config()</p>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-set-task-directory">
+<h3>ftsk_set_task_directory (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-set-task-directory" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Sets the directory that holds tasks.json and archive.json (created if missing).
+The path must be absolute (start with /) and use only letters, digits, spaces and / . _ -</p>
+<p>call ftsk_set_task_directory(path, status[, persist])</p>
+<ul class="simple">
+<li><p><cite>path</cite>    (in)  character(len=*)  the new directory</p></li>
+<li><p><cite>status</cite>  (out) integer           0 = ok, otherwise refused (config unchanged)</p></li>
+<li><p><cite>persist</cite> (in, optional) logical  save it to config.json? Default true. Use</p></li>
+</ul>
+<p><cite>.false.</cite> in tests and embedded programs.</p>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-get-task-directory">
+<h3>ftsk_get_task_directory (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-get-task-directory" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The directory in use.</p>
+<p>call ftsk_get_task_directory(path)</p>
+<ul class="simple">
+<li><p><cite>path</cite> (out) character(len=*)  the directory (blank-padded; use trim)</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-set-colors">
+<h3>ftsk_set_colors (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-set-colors" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Sets the colours of the command line rows: “ansi” (the terminal’s 16 colours, they
+follow its theme) or “palette” (24-bit pastels for dark backgrounds, as in the tui).</p>
+<p>call ftsk_set_colors(scheme, status[, persist])</p>
+<ul class="simple">
+<li><p><cite>scheme</cite>  (in)  character(len=*)  “ansi” or “palette”</p></li>
+<li><p><cite>status</cite>  (out) integer           0 = ok, otherwise unknown scheme (nothing changed)</p></li>
+<li><p><cite>persist</cite> (in, optional) logical  save it to config.json? Default true.</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-set-theme">
+<h3>ftsk_set_theme (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-set-theme" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Makes a theme the current one: its colours are used by ftsk_p_dim, _red, _yellow, _cyan and
+by ftsk_theme_code. A theme is an entry of <cite>palettes.json</cite> in the base directory, with
+colours as six hex digits (<cite>{“my-theme”: {“red”: “e67d78”, “bg”: “383838”}}</cite>); the built-in themes
+ftsk-pastels and ftsk-fortran also work without the file. Colours the theme leaves out keep their
+defaults.</p>
+<p>call ftsk_set_theme(name, status[, persist])</p>
+<ul class="simple">
+<li><p><cite>name</cite>    (in)  character(len=*)  theme name (letters, digits, - and _)</p></li>
+<li><p><cite>status</cite>  (out) integer           0 = ok, otherwise there is no such theme (nothing changed)</p></li>
+<li><p><cite>persist</cite> (in, optional) logical  save it to config.json (key palette)? Default true.</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-get-theme">
+<h3>ftsk_get_theme (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-get-theme" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The name of the current theme (ftsk-pastels unless config.json says otherwise).</p>
+<p>call ftsk_get_theme(name)</p>
+<ul class="simple">
+<li><p><cite>name</cite> (out) character(len=*)  theme name</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-get-themes">
+<h3>ftsk_get_themes (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-get-themes" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The names of all themes, alphabetical: the entries of <cite>palettes.json</cite>. The first
+call creates the file with the built-in themes if it does not exist.</p>
+<p>call ftsk_get_themes(names)</p>
+<ul class="simple">
+<li><p><cite>names</cite> (out) character(len=64), allocatable  the names, one element each</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-theme-code">
+<h3>ftsk_theme_code (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-theme-code" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The terminal code of a colour of the current theme, for programs with colours of their
+own (as ftsk-tui has for its backgrounds). A name that starts with bg gives a
+background code, any other a text colour.</p>
+<p>code = ftsk_theme_code(key, fallback)</p>
+<ul class="simple">
+<li><p><cite>key</cite>      (in) character(len=*)  name of the colour in the theme file, e.g. bg_title</p></li>
+<li><p><cite>fallback</cite> (in) character(len=*)  RRGGBB (six hex digits) used if the theme has no such colour</p></li>
+<li><p>result          character(len=19) the code, e.g. ESC[48;2;72;82;94m</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-get-colors">
+<h3>ftsk_get_colors (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-get-colors" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The colour scheme in use.</p>
+<p>call ftsk_get_colors(scheme)</p>
+<ul class="simple">
+<li><p><cite>scheme</cite> (out) character(len=*)  “ansi” or “palette”</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-ensure-dir">
+<h3>ftsk_ensure_dir (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-ensure-dir" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Creates a directory (and its parents) if it does not exist yet.</p>
+<p>call ftsk_ensure_dir(dir, status)</p>
+<ul class="simple">
+<li><p><cite>dir</cite>    (in)  character(len=*)  the directory</p></li>
+<li><p><cite>status</cite> (out) integer           0 = it exists now</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-read-tasks">
+<h3>ftsk_read_tasks (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-read-tasks" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Reads all open tasks (tasks.json), or all archived tasks (archive.json), in file order.
+A missing or unreadable file gives an empty list.</p>
+<p>call ftsk_read_tasks(tasks[, archived])</p>
+<ul class="simple">
+<li><p><cite>tasks</cite>    (out) type(ftsk_typ_task), allocatable  the tasks (size 0 if none)</p></li>
+<li><p><cite>archived</cite> (in, optional) logical                  read the archive? Default false.</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-write-tasks">
+<h3>ftsk_write_tasks (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-write-tasks" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Replaces the file with the given tasks (open tasks, or the archive). Most programs
+should use ftsk_add_task, ftsk_save_task and friends instead.</p>
+<p>call ftsk_write_tasks(tasks[, archived])</p>
+<ul class="simple">
+<li><p><cite>tasks</cite>    (in)  type(ftsk_typ_task)(:)  the tasks to store</p></li>
+<li><p><cite>archived</cite> (in, optional) logical        write the archive? Default false.</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-add-task">
+<h3>ftsk_add_task (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-add-task" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Creates a task from a task line such as <cite>Write report pr:1 due:fri +work</cite>
+(see ftsk_apply_line for the words). The task gets the lowest id that no open or
+archived task uses.</p>
+<p>call ftsk_add_task(line, id, status, msg)</p>
+<ul class="simple">
+<li><p><cite>line</cite>   (in)  character(len=*)  the task line</p></li>
+<li><p><cite>id</cite>     (out) integer(ftsk_i4)  id of the new task, 0 if none was created</p></li>
+<li><p><cite>status</cite> (out) integer           0 = ok</p></li>
+<li><p><cite>msg</cite>    (out) character(len=*)  the reason if status is not 0</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-read-task">
+<h3>ftsk_read_task (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-read-task" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Reads one open task by id.</p>
+<p>call ftsk_read_task(id, task)</p>
+<ul class="simple">
+<li><p><cite>id</cite>   (in)  integer(ftsk_i4)    the id to look for</p></li>
+<li><p><cite>task</cite> (out) type(ftsk_typ_task) the task; <cite>task%id</cite> is 0 if there is no such task</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-save-task">
+<h3>ftsk_save_task (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-save-task" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Saves a changed task (<cite>task%id</cite> says which one). A task with <cite>task%complete</cite> set is
+moved to the archive instead (no undo); if it repeats, the next occurrence is created.</p>
+<p>call ftsk_save_task(task[, next_id])</p>
+<ul class="simple">
+<li><p><cite>task</cite>    (inout) type(ftsk_typ_task)  the task to store</p></li>
+<li><p><cite>next_id</cite> (out, optional) integer(ftsk_i4)  id of the new repeat, 0 if none</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-finish-task">
+<h3>ftsk_finish_task (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-finish-task" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Finishes a task: it moves to the archive with today’s date. A repeating task is
+created again, due one period after the old due date (moved past today if needed).
+A task that is not finished does not repeat.</p>
+<p>call ftsk_finish_task(id[, next_id])</p>
+<ul class="simple">
+<li><p><cite>id</cite>      (in)  integer(ftsk_i4)  the task to finish</p></li>
+<li><p><cite>next_id</cite> (out, optional) integer(ftsk_i4)  id of the new repeat, 0 if none</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-delete-task">
+<h3>ftsk_delete_task (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-delete-task" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Deletes an open task without archiving it.</p>
+<p>call ftsk_delete_task(id)</p>
+<ul class="simple">
+<li><p><cite>id</cite> (in) integer(ftsk_i4)  the task to delete</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-delete-archived">
+<h3>ftsk_delete_archived (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-delete-archived" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Deletes one archived task for good. Its id can be used again.</p>
+<p>call ftsk_delete_archived(id)</p>
+<ul class="simple">
+<li><p><cite>id</cite> (in) integer(ftsk_i4)  the archived task to delete</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-clear-archive">
+<h3>ftsk_clear_archive (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-clear-archive" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Deletes every archived task. Their ids can be used again.</p>
+<p>call ftsk_clear_archive(n)</p>
+<ul class="simple">
+<li><p><cite>n</cite> (out) integer  number of tasks deleted</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-resolve-task">
+<h3>ftsk_resolve_task (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-resolve-task" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Finds one open task by id or by name. A reference that is all digits is an id.
+Anything else is a name: an exact match (any case), otherwise a unique start of a name.</p>
+<p>call ftsk_resolve_task(reference, id, status)</p>
+<ul class="simple">
+<li><p><cite>reference</cite> (in)  character(len=*)  an id or a name</p></li>
+<li><p><cite>id</cite>        (out) integer(ftsk_i4)  the id found, 0 if none</p></li>
+<li><p><cite>status</cite>    (out) integer           0 = found, 1 = not found, 2 = more than one match</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-apply-line">
+<h3>ftsk_apply_line (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-apply-line" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Reads a task line into a task. Plain words make up the name; keywords set the rest:</p>
+<p>pr:1 .. pr:3    priority, 1 = highest (pr:0 = none)       short form  :1
+sc:0 .. sc:3    scope, 1 = small … 3 = large (0 = none) 
+due:DATE        today, tomorrow, yesterday, fri, +3d, -3d, 2026-12-31, none   short form  &#64;fri
+tim:HHMM        time of day, four digits (0000-2359); needs due   short form  _1400
+prog:0 .. 99    progress in percent                       short form  %40
+tag:work        a tag (repeat it, or tag:work,home)       short form  +work
+re:1w           repeat: 1d, 2d, 1w, 1m, 1y … or none
+note:TEXT       a note; takes the rest of the line, so it goes last</p>
+<p>The full words priority, scope, progress, time and repeat work as well as pr, sc, prog,
+tim and re. A word that is no keyword stays in the name. Name, pr, sc, due, tim, prog,
+tag, re and note are replaced by what the line says (a missing keyword clears that
+field); the id and the created and finished dates are kept.</p>
+<p>call ftsk_apply_line(line, task, status, msg)</p>
+<ul class="simple">
+<li><p><cite>line</cite>   (in)    character(len=*)    the line</p></li>
+<li><p><cite>task</cite>   (inout) type(ftsk_typ_task) the task to fill in</p></li>
+<li><p><cite>status</cite> (out)   integer             0 = ok</p></li>
+<li><p><cite>msg</cite>    (out)   character(len=*)    the reason if status is not 0</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-task-line">
+<h3>ftsk_task_line (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-task-line" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The task written as one line that ftsk_apply_line reads back (name, then keywords).</p>
+<p>line = ftsk_task_line(task)</p>
+<ul class="simple">
+<li><p><cite>task</cite> (in) type(ftsk_typ_task)  the task</p></li>
+<li><p>result      character(len=:), allocatable  the line</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-set-field">
+<h3>ftsk_set_field (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-set-field" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Sets one field by its keyword (used by <cite>ftsk modify</cite>). Fields: task, pr, sc, due, tim,
+prog, re, tag, note, complete, created, finished (the full words name, priority, scope,
+progress, time and repeat also work). Dates accept everything ftsk_str2date does.</p>
+<p>call ftsk_set_field(task, field, val, status)</p>
+<ul class="simple">
+<li><p><cite>task</cite>   (inout) type(ftsk_typ_task)  the task to change</p></li>
+<li><p><cite>field</cite>  (in)    character(len=*)     the field name, any case</p></li>
+<li><p><cite>val</cite>    (in)    character(len=*)     the new value as text</p></li>
+<li><p><cite>status</cite> (out)   integer              0 = ok; otherwise the task is unchanged</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-split-key">
+<h3>ftsk_split_key (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-split-key" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Splits one word of a command line into keyword and text. Long form <cite>key:val</cite>
+(pr:1 due:fri tag:work note:text) and short forms <cite>+work</cite> <cite>&#64;fri</cite> <cite>:1</cite> <cite>%40</cite>; a short
+form only counts if the rest is valid, otherwise the word is no keyword.</p>
+<p>call ftsk_split_key(word, key, val)</p>
+<ul class="simple">
+<li><p><cite>word</cite> (in)  character(len=*)  the word</p></li>
+<li><p><cite>key</cite>  (out) character(len=*)  the keyword in its long spelling (lower case), blank if none</p></li>
+<li><p><cite>val</cite>  (out) character(len=*)  the text of the keyword</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-has-tag">
+<h3>ftsk_has_tag (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-has-tag" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Does the task carry the tag? (any case)</p>
+<p>yes = ftsk_has_tag(task, tag)</p>
+<ul class="simple">
+<li><p><cite>task</cite> (in) type(ftsk_typ_task)  the task</p></li>
+<li><p><cite>tag</cite>  (in) character(len=*)     the tag</p></li>
+<li><p>result      logical</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-tag-text">
+<h3>ftsk_tag_text (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-tag-text" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The tags joined by commas (“work,writing”); if longer than <cite>width</cite> it is cut and
+ends with “~”.</p>
+<p>text = ftsk_tag_text(task, width)</p>
+<ul class="simple">
+<li><p><cite>task</cite>  (in) type(ftsk_typ_task)  the task</p></li>
+<li><p><cite>width</cite> (in) integer              longest text wanted</p></li>
+<li><p>result       character(len=:), allocatable  the text</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-parse-query">
+<h3>ftsk_parse_query (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-parse-query" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Reads filter words (as typed after <cite>ftsk list</cite>, or into the tui filter):</p>
+<p><a class="reference external" href="tag:work">tag:work</a>                       only tasks with that tag
+pr:1                           only that priority (pr:0 = none set)
+due:today|overdue|none         only tasks due then (or just the word overdue)
+due:FROM..TO                   only tasks due from one day to another, both included (+1d..+1w, fri..+2w)
+due:DATE                       only tasks due on that day (2026-12-24, tomorrow, yesterday, fri, +3d, -3d)
+re:any|none|1w                 only repeating tasks, only tasks that do not repeat, or that repeat
+sort:due|pr|tag|score          order (default due: overdue first, undated last)
+any other word                 must occur in the name or note</p>
+<p>call ftsk_parse_query(line, query, status, msg)</p>
+<ul class="simple">
+<li><p><cite>line</cite>   (in)  character(len=*)       the words</p></li>
+<li><p><cite>query</cite>  (out) type(ftsk_typ_query)   the parsed query</p></li>
+<li><p><cite>status</cite> (out) integer                0 = ok</p></li>
+<li><p><cite>msg</cite>    (out) character(len=*)       the reason if status is not 0</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-query-tasks">
+<h3>ftsk_query_tasks (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-query-tasks" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Keeps the tasks that match a query and puts them in the order the query asks for.</p>
+<p>call ftsk_query_tasks(tasks, query, result)</p>
+<ul class="simple">
+<li><p><cite>tasks</cite>  (in)  type(ftsk_typ_task)(:)             all tasks</p></li>
+<li><p><cite>query</cite>  (in)  type(ftsk_typ_query)               filter and order</p></li>
+<li><p><cite>result</cite> (out) type(ftsk_typ_task), allocatable   the matching tasks, in order</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-task-score">
+<h3>ftsk_task_score (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-task-score" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>How much a task deserves attention now (higher = sooner); the order of sort:score.
+Priority counts most (1 = highest), then how close or late the due date is, a started
+task gets a small boost, and a larger scope adds up to 32 points, less as progress grows.</p>
+<p>score = ftsk_task_score(task, today_number)</p>
+<ul class="simple">
+<li><p><cite>task</cite>         (in) type(ftsk_typ_task)  the task</p></li>
+<li><p><cite>today_number</cite> (in) integer(ftsk_i4)     day number of today (ftsk_date2num)</p></li>
+<li><p>result              integer              the score</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-is-overdue">
+<h3>ftsk_is_overdue (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-is-overdue" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>True if the task has a due date before today.</p>
+<p>late = ftsk_is_overdue(task, today_number)</p>
+<ul class="simple">
+<li><p><cite>task</cite>         (in) type(ftsk_typ_task)  the task</p></li>
+<li><p><cite>today_number</cite> (in) integer(ftsk_i4)     day number of today</p></li>
+<li><p>result              logical</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-today">
+<h3>ftsk_today (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-today" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Today’s date from the clock (read on every call).</p>
+<p>call ftsk_today(date)</p>
+<ul class="simple">
+<li><p><cite>date</cite> (out) integer(ftsk_i4)(3)  year, month, day</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-date2num">
+<h3>ftsk_date2num (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-date2num" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Julian day number of a date. Date arithmetic becomes integer arithmetic: three days
+later is <cite>+ 3</cite>, and dates compare with .lt. and .gt.</p>
+<p>n = ftsk_date2num(date)</p>
+<ul class="simple">
+<li><p><cite>date</cite> (in) integer(ftsk_i4)(3)  year, month, day</p></li>
+<li><p>result      integer(ftsk_i4)     the day number</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-num2date">
+<h3>ftsk_num2date (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-num2date" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The date of a Julian day number; the inverse of ftsk_date2num.</p>
+<p>date = ftsk_num2date(n)</p>
+<ul class="simple">
+<li><p><cite>n</cite> (in) integer(ftsk_i4)  the day number</p></li>
+<li><p>result   integer(ftsk_i4)(3)  year, month, day</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-str2date">
+<h3>ftsk_str2date (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-str2date" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Reads a date from text: YYYY-MM-DD, today, tomorrow, yesterday, a weekday (mon … sun,
+friday; always the NEXT such day, never today), +Nd +Nw +Nm +Ny (from today), -Nd -Nw -Nm -Ny (back
+from today), or none (an all-zero date).</p>
+<p>call ftsk_str2date(text, date, status[, ref])</p>
+<ul class="simple">
+<li><p><cite>text</cite>   (in)  character(len=*)       the text</p></li>
+<li><p><cite>date</cite>   (out) integer(ftsk_i4)(3)    year, month, day (all zero for none)</p></li>
+<li><p><cite>status</cite> (out) integer                0 = ok, 1 = not understood</p></li>
+<li><p><cite>ref</cite>    (in, optional) integer(ftsk_i4)(3)  the date “today” means (for tests)</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-date2str">
+<h3>ftsk_date2str (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-date2str" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>A date as YYYY-MM-DD; an empty string for a date that is not set.</p>
+<p>text = ftsk_date2str(date)</p>
+<ul class="simple">
+<li><p><cite>date</cite> (in) integer(ftsk_i4)(3)  year, month, day</p></li>
+<li><p>result      character(len=:), allocatable  the text</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-str2time">
+<h3>ftsk_str2time (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-str2time" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Reads a time of day written as exactly four digits, HHMM (0000 to 2359). An empty
+text or none gives -1 (not set).</p>
+<p>call ftsk_str2time(text, time, status)</p>
+<ul class="simple">
+<li><p><cite>text</cite>   (in)  character(len=*)     the text, e.g. 1400</p></li>
+<li><p><cite>time</cite>   (out) integer(ftsk_i4)     the time as HHMM (1400), -1 = not set</p></li>
+<li><p><cite>status</cite> (out) integer              0 = ok, 1 = not a time</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-time2str">
+<h3>ftsk_time2str (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-time2str" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>A time as HHMM (four digits); an empty string for a time that is not set (-1).</p>
+<p>text = ftsk_time2str(time)</p>
+<ul class="simple">
+<li><p><cite>time</cite> (in) integer(ftsk_i4)  the time as HHMM, -1 = not set</p></li>
+<li><p>result      character(len=:), allocatable  the text</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-date2key">
+<h3>ftsk_date2key (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-date2key" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>An integer that sorts like the date; 0 for a date that is not set. Use it to ask
+“is a date set?” (<cite>ftsk_date2key(date) .ne. 0</cite>) or to compare dates.</p>
+<p>key = ftsk_date2key(date)</p>
+<ul class="simple">
+<li><p><cite>date</cite> (in) integer(ftsk_i4)(3)  year, month, day</p></li>
+<li><p>result      integer(ftsk_i4)     the key</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-num2abb">
+<h3>ftsk_num2abb (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-num2abb" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Three-letter weekday name (Mon, Tue …) of a day number.</p>
+<p>abbr = ftsk_num2abb(n)</p>
+<ul class="simple">
+<li><p><cite>n</cite> (in) integer(ftsk_i4)  the day number</p></li>
+<li><p>result   character(len=3)  the name</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-weekday">
+<h3>ftsk_weekday (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-weekday" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Weekday of a day number: 1 = Monday … 7 = Sunday.</p>
+<p>w = ftsk_weekday(n)</p>
+<ul class="simple">
+<li><p><cite>n</cite> (in) integer(ftsk_i4)  the day number</p></li>
+<li><p>result   integer(ftsk_i4)  1 to 7</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-days-in-month">
+<h3>ftsk_days_in_month (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-days-in-month" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Number of days in a month (leap years included).</p>
+<p>n = ftsk_days_in_month(y, m)</p>
+<ul class="simple">
+<li><p><cite>y</cite> (in) integer(ftsk_i4)  the year</p></li>
+<li><p><cite>m</cite> (in) integer(ftsk_i4)  the month, 1 to 12</p></li>
+<li><p>result   integer(ftsk_i4)  28 to 31</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-valid-date">
+<h3>ftsk_valid_date (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-valid-date" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>True if the date exists (year 1 to 9999).</p>
+<p>ok = ftsk_valid_date(date)</p>
+<ul class="simple">
+<li><p><cite>date</cite> (in) integer(ftsk_i4)(3)  year, month, day</p></li>
+<li><p>result      logical</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-add-period">
+<h3>ftsk_add_period (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-add-period" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>A date plus k days (d), weeks (w), months (m) or years (y). Months and years clamp
+the day to the target month (31 Jan + 1 month = 28 or 29 Feb).</p>
+<p>later = ftsk_add_period(date, unit, k)</p>
+<ul class="simple">
+<li><p><cite>date</cite> (in) integer(ftsk_i4)(3)  year, month, day</p></li>
+<li><p><cite>unit</cite> (in) character(len=1)     d, w, m or y</p></li>
+<li><p><cite>k</cite>    (in) integer(ftsk_i4)     how many (negative goes back)</p></li>
+<li><p>result      integer(ftsk_i4)(3)  the new date</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-add-months">
+<h3>ftsk_add_months (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-add-months" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>A date plus k months; the day is clamped to the length of the target month.</p>
+<p>later = ftsk_add_months(date, k)</p>
+<ul class="simple">
+<li><p><cite>date</cite> (in) integer(ftsk_i4)(3)  year, month, day</p></li>
+<li><p><cite>k</cite>    (in) integer(ftsk_i4)     months to add (negative goes back)</p></li>
+<li><p>result      integer(ftsk_i4)(3)  the new date</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-lower">
+<h3>ftsk_lower (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-lower" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>Text in lower case (letters A-Z only); useful for comparing what the user typed.</p>
+<p>out = ftsk_lower(s)</p>
+<ul class="simple">
+<li><p><cite>s</cite> (in) character(len=*)  the text</p></li>
+<li><p>result   character(len=len(s))  the text in lower case</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-row-header">
+<h3>ftsk_row_header (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-row-header" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The column headings that go with ftsk_task_row:
+`  ID  PR  SC  DUE         TIM   PROG  RE    TAG         TASK`</p>
+<p>line = ftsk_row_header()</p>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-task-row">
+<h3>ftsk_task_row (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-task-row" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>One open task as one line in the column layout of ftsk_row_header (the first 56
+characters are fixed columns, the name follows). With <cite>color</cite> priority 1 is red
+(magenta in the 16 colours), 2 yellow; due today or overdue is red, tomorrow and the
+day after yellow; tags are cyan.</p>
+<p>row = ftsk_task_row(task, today_number, color, width[, base][, palette])</p>
+<ul class="simple">
+<li><p><cite>task</cite>         (in) type(ftsk_typ_task)  the task</p></li>
+<li><p><cite>today_number</cite> (in) integer(ftsk_i4)     day number of today</p></li>
+<li><p><cite>color</cite>        (in) logical              add terminal colour codes?</p></li>
+<li><p><cite>width</cite>        (in) integer              cut or pad to this many visible characters (0 = no limit)</p></li>
+<li><p><cite>base</cite>         (in, optional) character(len=*)  the colour code every cell returns to</p></li>
+</ul>
+<p>(text and background of the row; default: the terminal’s)
+- <cite>palette</cite>      (in, optional) logical    use the 24-bit palette instead of the 16 colours?
+- result                character(len=:), allocatable  the line</p>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-due-label">
+<h3>ftsk_due_label (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-due-label" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The due date in words: today, tomorrow, a weekday within the next week, “3d late”,
+otherwise YYYY-MM-DD; a dash if there is no due date.</p>
+<p>label = ftsk_due_label(task, today_number)</p>
+<ul class="simple">
+<li><p><cite>task</cite>         (in) type(ftsk_typ_task)  the task</p></li>
+<li><p><cite>today_number</cite> (in) integer(ftsk_i4)     day number of today</p></li>
+<li><p>result              character(len=10)    the label</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-archive-header">
+<h3>ftsk_archive_header (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-archive-header" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>The column headings that go with ftsk_archive_row.</p>
+<p>line = ftsk_archive_header()</p>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-archive-row">
+<h3>ftsk_archive_row (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-archive-row" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>One finished task as one line: id, finish date, tags, name.</p>
+<p>row = ftsk_archive_row(task, color[, width][, base][, palette])</p>
+<ul class="simple">
+<li><p><cite>task</cite>    (in) type(ftsk_typ_task)  the task</p></li>
+<li><p><cite>color</cite>   (in) logical              add terminal colour codes?</p></li>
+<li><p><cite>width</cite>   (in, optional) integer    visible width (absent or 0 = no limit)</p></li>
+<li><p><cite>base</cite>    (in, optional) character(len=*)  as in ftsk_task_row</p></li>
+<li><p><cite>palette</cite> (in, optional) logical    as in ftsk_task_row</p></li>
+<li><p>result           character(len=:), allocatable  the line</p></li>
+</ul>
+</div>
+</section>
+<section id="f-interface-ftsk-api-ftsk-isatty">
+<h3>ftsk_isatty (interface)<a class="headerlink" href="#f-interface-ftsk-api-ftsk-isatty" title="Link to this heading">#</a></h3>
+<div class="docutils container">
+<p>True if a file descriptor is a terminal. Use it to decide whether to add colours.</p>
+<p>tty = ftsk_isatty(fd)</p>
+<ul class="simple">
+<li><p><cite>fd</cite> (in) integer  0 = standard input, 1 = standard output</p></li>
+<li><p>result    logical</p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#f-module-ftsk-api">ftsk_api (module)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-load-config">ftsk_load_config (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-set-task-directory">ftsk_set_task_directory (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-get-task-directory">ftsk_get_task_directory (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-set-colors">ftsk_set_colors (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-set-theme">ftsk_set_theme (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-get-theme">ftsk_get_theme (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-get-themes">ftsk_get_themes (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-theme-code">ftsk_theme_code (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-get-colors">ftsk_get_colors (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-ensure-dir">ftsk_ensure_dir (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-read-tasks">ftsk_read_tasks (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-write-tasks">ftsk_write_tasks (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-add-task">ftsk_add_task (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-read-task">ftsk_read_task (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-save-task">ftsk_save_task (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-finish-task">ftsk_finish_task (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-delete-task">ftsk_delete_task (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-delete-archived">ftsk_delete_archived (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-clear-archive">ftsk_clear_archive (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-resolve-task">ftsk_resolve_task (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-apply-line">ftsk_apply_line (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-task-line">ftsk_task_line (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-set-field">ftsk_set_field (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-split-key">ftsk_split_key (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-has-tag">ftsk_has_tag (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-tag-text">ftsk_tag_text (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-parse-query">ftsk_parse_query (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-query-tasks">ftsk_query_tasks (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-task-score">ftsk_task_score (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-is-overdue">ftsk_is_overdue (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-today">ftsk_today (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-date2num">ftsk_date2num (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-num2date">ftsk_num2date (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-str2date">ftsk_str2date (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-date2str">ftsk_date2str (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-str2time">ftsk_str2time (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-time2str">ftsk_time2str (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-date2key">ftsk_date2key (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-num2abb">ftsk_num2abb (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-weekday">ftsk_weekday (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-days-in-month">ftsk_days_in_month (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-valid-date">ftsk_valid_date (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-add-period">ftsk_add_period (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-add-months">ftsk_add_months (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-lower">ftsk_lower (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-row-header">ftsk_row_header (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-task-row">ftsk_task_row (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-due-label">ftsk_due_label (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-archive-header">ftsk_archive_header (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-archive-row">ftsk_archive_row (interface)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#f-interface-ftsk-api-ftsk-isatty">ftsk_isatty (interface)</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/dev/autodoc/ftsk_api.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Sebastian G. Mutz.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
