@@ -9,7 +9,7 @@ title: TUI
 To skip building, install the ready-made package from the channel:
 
 ```sh
-pixi global install -c https://prefix.dev/channels/@sebastian-mutz/feather-forge/ -c conda-forge ftsk-tui
+pixi global install -c https://prefix.dev/sebastian-mutz/feather-forge/ -c conda-forge ftsk-tui
 ```
 
 ### Build, Run and Install (Pixi)

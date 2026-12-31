@@ -11,7 +11,7 @@ This will install `FTSK`, which comes with a command line interface.
 To skip building, install the ready-made package from the channel:
 
 ```sh
-pixi global install -c https://prefix.dev/channels/@sebastian-mutz/feather-forge/ -c conda-forge ftsk
+pixi global install -c https://prefix.dev/sebastian-mutz/feather-forge/ -c conda-forge ftsk
 ```
 
 ### Build, Run and Install (Pixi)
