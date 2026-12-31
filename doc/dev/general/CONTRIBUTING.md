@@ -31,8 +31,8 @@ is to study the existing code. Some of the conventions for the project are highl
 ### Variable and procedure names
 
 * Variable names should be made up understandable lowercase words or abbreviations linked by underscore.
-* Functions and subroutines should follow the naming conventions `f_[module_name]_[function_descriptor]`
-  and `s_[module_name]_[function_descriptor]`, respectively.
+* Functions and subroutines should follow the naming conventions `f_[function_descriptor]`
+  and `s_[subroutine_descriptor]`, respectively.
 * Append the `program`, `module`, `function` or `subroutine` names in their end statement.
   
 ### Kinds and Attributes
@@ -43,9 +43,8 @@ is to study the existing code. Some of the conventions for the project are highl
 
 ### Documentation
 
-* FORD documentation strings should be provided for all public modules, procedures, arguments, and internal variables.
-* Documentation for every new procedure should immediately be added to the modules respective documentation file
-  (see files in `doc/dev/api`).
+* `!!` documentation strings should be provided for all public modules, procedures, arguments, and internal variables.
+* Documentation for every new procedure should immediately be added to the modules respective documentation files.
 
 
 ## Opening an Issue (Bug Reports and Suggestions)
