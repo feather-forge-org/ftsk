@@ -1,0 +1,48 @@
+# Conda package ftsk (the command line program and its library).
+#
+#   pixi exec rattler-build build --recipe ftsk/recipe/recipe.yaml -c conda-forge
+#
+# Upload and release: see .github/workflows/channel.yml. Keep the version the
+# same as in fpm.toml.
+
+schema_version: 1
+
+context:
+  version: "0.1.0"
+
+package:
+  name: ftsk
+  version: ${{ version }}
+
+source:
+  # this repository (the recipe is in its recipe folder)
+  - path: ..
+    target_directory: ftsk
+
+build:
+  number: 0
+  script:
+    - if: unix
+      then: |
+        export FPM_FC="$FC" FPM_CC="$CC" FPM_CXX="$CXX"
+        cd ftsk
+        fpm install --profile release --prefix "$PREFIX"
+
+requirements:
+  build:
+    - ${{ compiler('fortran') }}
+    - ${{ compiler('c') }}
+    - fpm >=0.13
+    - git
+
+tests:
+  - script:
+      # tests must not write into the home folder
+      - export FTSK_DIR="$PWD/ftsk_test"
+      - ftsk --help
+
+about:
+  homepage: https://github.com/sebastian-mutz/ftsk
+  license: MIT
+  license_file: ftsk/doc/dev/general/LICENCE.md
+  summary: Fast Task, a lightweight task manager powered by Fortran
