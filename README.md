@@ -339,7 +339,8 @@ Once installed, you simply run the command `ftsk` in a terminal (see commands be
 
 `FTSK` currently work on Linux distributions and macOS.
 
-### Technology
+
+## <span style="color:#734f96">Technology</span>
 
 Modern `Fortran`, [json-fortran](https://github.com/jacobwilliams/json-fortran), [Fortran Package Manager](https://github.com/fortran-lang/fpm)
 
