@@ -6,7 +6,6 @@
 
 If you want to use `ftsk` with a terminal user interface or graphical user interface, see the packages [`ftsk-tui`](https://github.com/sebastian-mutz/ftsk-tui) and [`ftsk-gui`](https://github.com/sebastian-mutz/ftsk-gui).
 
-
 ## <span style="color:#734f96">Commands</span>
 
 The following can be done through the Command Line Interface (CLI).
@@ -339,3 +338,10 @@ Once installed, you simply run the command `ftsk` in a terminal (see commands be
 ### Supported Platforms
 
 `FTSK` currently work on Linux distributions and macOS.
+
+### Technology
+
+Modern `Fortran`, [json-fortran](https://github.com/jacobwilliams/json-fortran), [Fortran Package Manager](https://github.com/fortran-lang/fpm)
+
+![FTSK Logo](./doc/media/logo/powered_by_Fortran_wide.png)
+
