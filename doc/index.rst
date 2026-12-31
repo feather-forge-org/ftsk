@@ -50,13 +50,6 @@ Get Started
 
       Here you find API description and autodocumentation for key ftsk modules - as needed by those building ftsk into other programmes.
 
-
-Aims and Scope
---------------
-
-The aim is to create a clutter-free task manager that is quick to use and easy to build on. All tasks can be entered and summarised in a single, short, and understandable line of text (the ``task line``). The public API allows you to use its functionality in your own project. The versions with terminal and graphical user interfaces (``ftsk-tui`` and ``ftsk-gui``) are examples of applications that use ``ftsk``'s API.
-
-
 Background
 ----------
 
